@@ -1,11 +1,14 @@
 /* Guarda o sistema no aparelho para abrir e lançar registros sem internet.
    Os dados vão para o servidor pela fila do próprio app quando a conexão volta. */
-const VERSAO = 'msa-v194';
+const VERSAO = 'msa-v196';
 const N = VERSAO.replace(/\D/g, '');   // v167: a página pede css/app.css?v=N e js/tudo.js?v=N (o montar.js põe o número na index.html)
-const ARQUIVOS = ['./', 'index.html', 'css/app.css?v=' + N, 'js/config.js', 'js/tudo.js?v=' + N,
+const ARQUIVOS = ['./', 'index.html', 'css/app.css?v=' + N, 'js/config.js', 'js/tudo.js?v=' + N, 'js/tela/inicio.js?v=' + N, 'js/api-demo.js?v=' + N,
   'js/vendor/supabase-2.117.2.js', 'js/vendor/qrcode-generator-2.0.4.js', 'assets/icon-192.png', 'assets/escudo.svg', 'assets/icone.svg', 'assets/mapa-rn.json', 'manifest.webmanifest',
   'assets/fontes/lexend-latin-wght-normal.woff2', 'assets/fontes/manrope-marca-700.woff2',
   'assets/fontes/eb-garamond-latin-400-normal.woff2', 'assets/fontes/eb-garamond-latin-400-italic.woff2', 'assets/fontes/eb-garamond-latin-700-normal.woff2'];
+const PARTES = ["ajuda-YAUIO25Z.js","cadastro_link-SR3SF4R7.js","chunk-GDBCDVCS.js","chunk-VGJ62E2B.js","fazenda-BRSNFOML.js","gestao_tudo-ULJQBVTH.js","impressao_qr-TZ55KYRN.js","relatorio_saida-E7EIO37I.js"]; /* GERADO pelo montar.js: as partes de js/tela/ (v195) */
+/* v195: a tela em partes (js/tela/). O nome de cada parte leva o resumo do conteúdo: a parte que não mudou de uma versão para a outra é
+   copiada da cópia antiga do aparelho, sem baixar de novo; só a que mudou vem da internet. */
 const EXTERNOS = [];   // desde a v4 as fontes ficam no próprio sistema
 /* R8 (auditoria de 16/11/2026): a página só vale como cópia se pedir os arquivos DESTA versão (css/app.css?v=N e js/tudo.js?v=N, ou
    js/simulacao.js?v=N na simulação). Senão uma página nova (publicada enquanto este service worker ainda é o velho) ficava guardada sem
@@ -16,7 +19,8 @@ const pedeMinhaVersao = t => {
 };
 // cada versão nova baixa tudo de novo, sem passar pelo cache do navegador (senão podia guardar arquivo velho)
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSAO)
-  .then(c => c.addAll(ARQUIVOS.map(u => new Request(u, { cache: 'reload' }))))
+  .then(c => c.addAll(ARQUIVOS.map(u => new Request(u, { cache: 'reload' })))
+    .then(() => Promise.all(PARTES.map(f => 'js/tela/' + f).map(u => caches.match(u).then(r => (r && r.ok ? c.put(u, r) : fetch(new Request(u, { cache: 'reload' })).then(x => { if (!x.ok) throw new Error(u + ': ' + x.status); return c.put(u, x); })))))))
   /* a index.html baixada tem de ser desta versão: se o site ainda está sendo publicado (página velha com o service worker novo), a
      instalação falha e tenta de novo na próxima verificação, em vez de guardar uma mistura */
   .then(() => caches.open(VERSAO)).then(c => c.match('index.html')).then(r => r && r.text())
