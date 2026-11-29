@@ -1,12 +1,12 @@
 /* Guarda o sistema no aparelho para abrir e lançar registros sem internet.
    Os dados vão para o servidor pela fila do próprio app quando a conexão volta. */
-const VERSAO = 'msa-v197';
+const VERSAO = 'msa-v200';
 const N = VERSAO.replace(/\D/g, '');   // v167: a página pede css/app.css?v=N e js/tudo.js?v=N (o montar.js põe o número na index.html)
 const ARQUIVOS = ['./', 'index.html', 'css/app.css?v=' + N, 'js/config.js', 'js/tudo.js?v=' + N, 'js/tela/inicio.js?v=' + N, 'js/api-demo.js?v=' + N,
   'js/vendor/supabase-2.117.2.js', 'js/vendor/qrcode-generator-2.0.4.js', 'assets/icon-192.png', 'assets/escudo.svg', 'assets/icone.svg', 'assets/mapa-rn.json', 'manifest.webmanifest',
   'assets/fontes/lexend-latin-wght-normal.woff2', 'assets/fontes/manrope-marca-700.woff2',
   'assets/fontes/eb-garamond-latin-400-normal.woff2', 'assets/fontes/eb-garamond-latin-400-italic.woff2', 'assets/fontes/eb-garamond-latin-700-normal.woff2'];
-const PARTES = ["ajuda-UFUEHH5R.js","cadastro_link-SRUFCKTH.js","chunk-5462L6LR.js","chunk-SBU35RLA.js","fazenda-FARG7P74.js","gestao_tudo-Q7ATQYQ4.js","impressao_qr-LVGBU3YZ.js","relatorio_saida-GV537VGQ.js"]; /* GERADO pelo montar.js: as partes de js/tela/ (v195) */
+const PARTES = ["ajuda-BDXQMZUB.js","cadastro_link-UTF53JIB.js","chunk-L2RFCTD2.js","chunk-PVY4WJTC.js","fazenda-RJP63K4I.js","gestao_tudo-SPUKFQIC.js","impressao_qr-B5EKZJWB.js","relatorio_saida-BVZLJFWF.js"]; /* GERADO pelo montar.js: as partes de js/tela/ (v195) */
 /* v195: a tela em partes (js/tela/). O nome de cada parte leva o resumo do conteúdo: a parte que não mudou de uma versão para a outra é
    copiada da cópia antiga do aparelho, sem baixar de novo; só a que mudou vem da internet. */
 const EXTERNOS = [];   // desde a v4 as fontes ficam no próprio sistema
@@ -58,6 +58,12 @@ self.addEventListener('fetch', e => {
     e.respondWith(comPrazo(e.request, sim ? 8000 : 3000, sim ? 'simulacao.html' : 'index.html').catch(() => sim
       ? new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulação sem internet</title><body style="font:16px system-ui;padding:24px;max-width:36em;margin:auto"><h1>A simulação precisa de internet</h1><p>A página de treino não fica guardada no aparelho. Tente de novo quando houver sinal.</p><p><a href="./">Abrir o sistema</a></p>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } })
       : caches.match('index.html')));
+    return;
+  }
+  /* auditoria de robustez de 23/11/2026: o config.js (endereço e chave pública do banco) vem da internet primeiro, com a cópia como
+     reserva; antes, trocar a chave só chegava aos aparelhos com uma versão nova do sw.js */
+  if (proprio && /\/js\/config\.js$/.test(u.pathname)) {
+    e.respondWith(comPrazo(e.request, 3000, 'js/config.js').catch(() => caches.match('js/config.js').then(r => r || Response.error())));
     return;
   }
   // arquivos do sistema, biblioteca e fontes: abre do aparelho na hora; o que não estiver guardado vem da internet
