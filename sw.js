@@ -1,12 +1,12 @@
 /* Guarda o sistema no aparelho para abrir e lançar registros sem internet.
    Os dados vão para o servidor pela fila do próprio app quando a conexão volta. */
-const VERSAO = 'msa-v203';
+const VERSAO = 'msa-v204';
 const N = VERSAO.replace(/\D/g, '');   // v167: a página pede css/app.css?v=N e js/tudo.js?v=N (o montar.js põe o número na index.html)
 const ARQUIVOS = ['./', 'index.html', 'css/app.css?v=' + N, 'js/config.js', 'js/tudo.js?v=' + N, 'js/tela/inicio.js?v=' + N, 'js/api-demo.js?v=' + N,
   'js/vendor/supabase-2.117.2.js', 'js/vendor/qrcode-generator-2.0.4.js', 'assets/icon-192.png', 'assets/escudo.svg', 'assets/icone.svg', 'assets/mapa-rn.json', 'manifest.webmanifest',
   'assets/fontes/lexend-latin-wght-normal.woff2', 'assets/fontes/manrope-marca-700.woff2',
   'assets/fontes/eb-garamond-latin-400-normal.woff2', 'assets/fontes/eb-garamond-latin-400-italic.woff2', 'assets/fontes/eb-garamond-latin-700-normal.woff2'];
-const PARTES = ["ajuda-46XFF3OL.js","cadastro_link-POIDMAJI.js","chunk-GJEAW4GQ.js","chunk-HYGPY3CG.js","fazenda-NKMOR3AT.js","gestao_tudo-237M772X.js","impressao_qr-2FRMC7L4.js","relatorio_saida-U53RX2ES.js"]; /* GERADO pelo montar.js: as partes de js/tela/ (v195) */
+const PARTES = ["ajuda-TTNVI3HB.js","cadastro_link-ANKN3S4G.js","chunk-GNWT6WXT.js","chunk-RFXSYITL.js","fazenda-KFQEAUFM.js","gestao_tudo-3HSG4DAA.js","impressao_qr-CTUFQLLS.js","relatorio_saida-VOYQSKSG.js"]; /* GERADO pelo montar.js: as partes de js/tela/ (v195) */
 /* v195: a tela em partes (js/tela/). O nome de cada parte leva o resumo do conteúdo: a parte que não mudou de uma versão para a outra é
    copiada da cópia antiga do aparelho, sem baixar de novo; só a que mudou vem da internet. */
 const EXTERNOS = [];   // desde a v4 as fontes ficam no próprio sistema
