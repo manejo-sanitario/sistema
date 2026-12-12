@@ -24,26 +24,60 @@
 @font-face { font-family: Barlow; font-style: normal; font-weight: 600; font-display: swap; src: url(../assets/fontes/barlow-latin-600-normal.woff2) format("woff2"); }
 @font-face { font-family: Barlow; font-style: normal; font-weight: 700; font-display: swap; src: url(../assets/fontes/barlow-latin-700-normal.woff2) format("woff2"); }
 
+/* @tokens */
 :root {
-  --bg: #f1f1ee; --surface: #ffffff; --line: #d3d3cd; --ink: #161616; --muted: #4a4a46;
-  --accent: #161616; --accent-ink: #ffffff; --soft: #e8e8e3; --foco: #245f99; --brinco: #f2c230;
+  --bg: #F1F1EE;
+  --surface: #FFFFFF;
+  --line: #D3D3CD;
+  --ink: #161616;
+  --muted: #4A4A46;
+  --accent: #161616;
+  --accent-ink: #FFFFFF;
+  --soft: #E8E8E3;
+  --foco: #245F99;
+  --brinco: #F2C230;
   --borda: #161616;
-  --rod-bg: #161616; --rod-ink: #ffffff; --rod-2: #d3d3cd;
+  --rod-bg: #161616;
+  --rod-ink: #FFFFFF;
+  --rod-2: #D3D3CD;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f0f0f; --surface: #1a1a19; --line: #2f2f2d; --ink: #f0f0ec; --muted: #b5b5ae;
-    --accent: #f2c230; --accent-ink: #161616; --soft: #262622; --foco: #f2c230; --borda: #5a5a55;
-    --rod-bg: #1a1a19; --rod-ink: #f0f0ec; --rod-2: #b5b5ae;
+    --bg: #0F0F0F;
+    --surface: #1A1A19;
+    --line: #2F2F2D;
+    --ink: #F0F0EC;
+    --muted: #B5B5AE;
+    --accent: #F2C230;
+    --accent-ink: #161616;
+    --soft: #262622;
+    --foco: #F2C230;
+    --brinco: #F2C230;
+    --borda: #5A5A55;
+    --rod-bg: #1A1A19;
+    --rod-ink: #F0F0EC;
+    --rod-2: #B5B5AE;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0f0f0f; --surface: #1a1a19; --line: #2f2f2d; --ink: #f0f0ec; --muted: #b5b5ae;
-  --accent: #f2c230; --accent-ink: #161616; --soft: #262622; --foco: #f2c230; --borda: #5a5a55;
-  --rod-bg: #1a1a19; --rod-ink: #f0f0ec; --rod-2: #b5b5ae;
+  --bg: #0F0F0F;
+  --surface: #1A1A19;
+  --line: #2F2F2D;
+  --ink: #F0F0EC;
+  --muted: #B5B5AE;
+  --accent: #F2C230;
+  --accent-ink: #161616;
+  --soft: #262622;
+  --foco: #F2C230;
+  --brinco: #F2C230;
+  --borda: #5A5A55;
+  --rod-bg: #1A1A19;
+  --rod-ink: #F0F0EC;
+  --rod-2: #B5B5AE;
   color-scheme: dark;
 }
+/* @tokens fim */
 * { box-sizing: border-box; }
 html { scroll-padding-top: 84px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 Barlow, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }

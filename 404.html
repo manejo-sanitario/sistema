@@ -5,16 +5,50 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Página não encontrada · Manejo Sanitário</title>
-<!-- página do GitHub Pages para endereço que não existe (bateria de 05/12/2026: era a página padrão, em inglês). Sem script, sem nada de fora. -->
+<!-- página do GitHub Pages para endereço que não existe (bateria de 05/12/2026: era a página padrão, em inglês). Sem script, sem nada de fora.
+     12/12/2026: no desenho do design system (letra Barlow, cantos retos, borda de 2 px); as cores saem do design/tokens.json (montar.js). -->
 <style>
-:root{--fundo:#F3F6F2;--cartao:#FFFFFF;--texto:#1C2721;--texto2:#46534C;--linha:#B8C4BA;--acao:#1E4D36;--acao-t:#FFFFFF}
-@media (prefers-color-scheme:dark){:root{--fundo:#101512;--cartao:#18201B;--texto:#E8EEE9;--texto2:#B9C6BD;--linha:#33403A;--acao:#86C9A2;--acao-t:#0E2418}}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(/sistema/assets/fontes/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:700;font-display:swap;src:url(/sistema/assets/fontes/barlow-latin-700-normal.woff2) format("woff2")}
+/* @tokens */
+:root {
+  --fundo: #F1F1EE;
+  --cartao: #FFFFFF;
+  --texto: #161616;
+  --texto2: #4A4A46;
+  --linha: #161616;
+  --acao: #161616;
+  --acao-t: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #0F0F0F;
+    --cartao: #1A1A19;
+    --texto: #F0F0EC;
+    --texto2: #B5B5AE;
+    --linha: #F0F0EC;
+    --acao: #F2C230;
+    --acao-t: #161616;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fundo: #0F0F0F;
+  --cartao: #1A1A19;
+  --texto: #F0F0EC;
+  --texto2: #B5B5AE;
+  --linha: #F0F0EC;
+  --acao: #F2C230;
+  --acao-t: #161616;
+  color-scheme: dark;
+}
+/* @tokens fim */
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:16px;background:var(--fundo);color:var(--texto);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:440px;width:100%;background:var(--cartao);border:1px solid var(--linha);border-radius:6px;padding:28px 24px}
-h1{margin:0 0 8px;font-size:1.375rem;line-height:1.3}
-p{margin:0 0 20px;color:var(--texto2)}
-a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--acao);color:var(--acao-t);font-weight:600;text-decoration:none}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:16px;background:var(--fundo);color:var(--texto);font:17px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:440px;width:100%;background:var(--cartao);border:2px solid var(--linha);border-radius:0;padding:32px 24px}
+h1{margin:0 0 8px;font-size:1.5rem;line-height:1.2;font-weight:700}
+p{margin:0 0 24px;color:var(--texto2)}
+a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:0;background:var(--acao);color:var(--acao-t);font-weight:700;text-decoration:none}
 a:focus-visible{outline:3px solid var(--texto);outline-offset:3px}
 </style>
 </head>
