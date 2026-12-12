@@ -1,12 +1,12 @@
 /* Guarda o sistema no aparelho para abrir e lançar registros sem internet.
    Os dados vão para o servidor pela fila do próprio app quando a conexão volta. */
-const VERSAO = 'msa-v217';
+const VERSAO = 'msa-v219';
 const N = VERSAO.replace(/\D/g, '');   // v167: a página pede css/app.css?v=N e js/tudo.js?v=N (o montar.js põe o número na index.html)
 const ARQUIVOS = ['index.html', 'css/app.css?v=' + N, 'js/config.js', 'js/tudo.js?v=' + N, 'js/tela/inicio.js?v=' + N, 'js/api-demo.js?v=' + N,
   'js/vendor/supabase-2.117.2.js', 'js/vendor/qrcode-generator-2.0.4.js', 'assets/icon-192.png', 'assets/escudo.svg', 'assets/icone.svg', 'assets/mapa-rn.json', 'manifest.webmanifest',
   'assets/fontes/barlow-latin-400-normal.woff2', 'assets/fontes/barlow-latin-500-normal.woff2', 'assets/fontes/barlow-latin-600-normal.woff2', 'assets/fontes/barlow-latin-700-normal.woff2',
   'assets/fontes/eb-garamond-latin-400-normal.woff2', 'assets/fontes/eb-garamond-latin-400-italic.woff2', 'assets/fontes/eb-garamond-latin-700-normal.woff2'];
-const PARTES = ["ajuda-IC4RXENQ.js","cadastro_link-5FMHHMFS.js","chunk-5BVZFVYR.js","chunk-LBF553ZT.js","fazenda-OZBTHZ6T.js","gestao_tudo-YISREUSX.js","impressao_qr-CZP26DGV.js","relatorio_saida-THCUCKX2.js"]; /* GERADO pelo montar.js: as partes de js/tela/ (v195) */
+const PARTES = ["ajuda-4QTJ4LGV.js","cadastro_link-LVQ55O5K.js","chunk-LMAZIO4U.js","chunk-WGMNADOA.js","fazenda-P6FUTI66.js","gestao_tudo-2DMQEERD.js","impressao_qr-FKK4RUWZ.js","relatorio_saida-EHUTONMQ.js"]; /* GERADO pelo montar.js: as partes de js/tela/ (v195) */
 /* v195: a tela em partes (js/tela/). O nome de cada parte leva o resumo do conteúdo: a parte que não mudou de uma versão para a outra é
    copiada da cópia antiga do aparelho, sem baixar de novo; só a que mudou vem da internet. */
 const EXTERNOS = [];   // desde a v4 as fontes ficam no próprio sistema
@@ -64,7 +64,8 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   const proprio = u.origin === location.origin;
   if (!proprio && !EXTERNOS.includes(u.hostname)) return;   // API do Supabase passa direto
-  if (proprio && u.pathname.includes('/manuais/')) return;   // manuais em PDF: sempre da internet, não ocupam o aparelho
+  if (proprio && u.pathname.includes('/manuais/')) return;
+  if (proprio && u.pathname.includes('/js/vendor/ocr-')) return;   // v219: leitor da lista por foto (~5 MB): só quem usa baixa, da internet   // manuais em PDF: sempre da internet, não ocupam o aparelho
   // a página: internet com prazo de 3 s (para pegar versão nova); sem sinal, abre a guardada
   if (e.request.mode === 'navigate') {
     /* a simulação (simulacao.html) nunca cai na página do sistema real: sem sinal, avisa (antes abria a index.html guardada no
@@ -88,7 +89,7 @@ self.addEventListener('fetch', e => {
 
 /* v137 (verificação completa de 14/11/2026): o toque no aviso abre a seção do assunto (antes, sempre a primeira tela). As etiquetas
    (tag) são as que o banco manda em avisar() (05_avisos_e_fotos.sql); etiqueta sem seção abre o sistema onde estava. */
-const ABA_DO_AVISO = { conferir: 'procedimentos', aval: 'equipe', 'aval-ok': 'equipe', 'aval-dev': 'equipe', 'bolsa-lembrete': 'equipe', famacha: 'pesquisa', 'resumo-dia': 'calendario', 'gestao-aprovar': 'gaprovar', 'gestao-aprovado': 'gacoes', 'gestao-devolvido': 'gacoes' };
+const ABA_DO_AVISO = { conferir: 'procedimentos', aval: 'equipe', 'aval-ok': 'equipe', 'aval-dev': 'equipe', 'bolsa-lembrete': 'equipe', famacha: 'pesquisa', 'resumo-dia': 'calendario', 'gestao-aprovar': 'gaprovar', 'gestao-aprovado': 'gacoes', 'gestao-devolvido': 'gacoes', 'rt-marcada': 'gacessos' };
 const abaDoAviso = tag => ABA_DO_AVISO[String(tag || '')] || '';
 /* 05/11/2026: avisos no celular. O servidor manda só { titulo, corpo, tag } (sem nome de animal nem de pessoa). Tocar no aviso abre o sistema. */
 self.addEventListener('push', e => {
