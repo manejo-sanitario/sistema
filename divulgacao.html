@@ -210,6 +210,14 @@ section.bloco.fundo { background: var(--surface); border-block: 2px solid var(--
 .faixa-cta :focus-visible { outline-color: #161616; }
 .faixa-cta p { margin-top: 20px; max-width: 36em; }
 @media (max-width: 38.75em) { .faixa-cta .acoes .btn { flex: 1 1 100%; } }
+/* computador (12/12/2026, Diretor-Geral: "essa ocupação de espaço tá boa?"): título à esquerda, texto e botões à direita; sem a metade vazia */
+@media (min-width: 60em) {
+  .faixa-cta { padding: 80px 0; }
+  .faixa-cta .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 64px; align-items: center; }
+  .faixa-cta h2 { grid-column: 1; grid-row: 1 / span 2; max-width: none; }
+  .faixa-cta p { grid-column: 2; grid-row: 1; margin-top: 0; align-self: end; }
+  .faixa-cta .acoes { grid-column: 2; grid-row: 2; margin-top: 24px; align-self: start; }
+}
 footer { padding: 40px 0 96px; background: var(--rod-bg); color: var(--rod-2); font-size: 0.9375rem; text-align: center; }
 footer .wrap { display: grid; gap: 22px; justify-items: center; }
 footer b { display: block; color: var(--rod-ink); font-size: 1.25rem; margin-bottom: 4px; }
