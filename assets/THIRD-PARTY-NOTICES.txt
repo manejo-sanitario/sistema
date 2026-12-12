@@ -8,7 +8,7 @@ Bibliotecas (pasta js/vendor)
 - supabase-js 2.117.2 (js/vendor/supabase-2.117.2.js): licença MIT, do projeto Supabase (https://github.com/supabase/supabase-js). Só é baixada quando o sistema funciona com o banco.
 
 Fontes (pasta assets/fontes)
-- Lexend, Manrope, EB Garamond e Cormorant Garamond: SIL Open Font License, versão 1.1. O texto e os direitos de cada uma estão nos arquivos LICENCA-*-OFL.txt da mesma pasta.
+- Barlow, EB Garamond e Cormorant Garamond: SIL Open Font License, versão 1.1. O texto e os direitos de cada uma estão nos arquivos LICENCA-*-OFL.txt da mesma pasta.
 
 Mapa do Rio Grande do Norte (assets/mapa-rn.json)
 - Desenho simplificado dos 167 municípios, feito por ferramentas/mapa/gerar_mapa_rn.js a partir da malha municipal do IBGE (arquivo geojs-24-mun.json, repositório tbrugz/geodata-br). A licença de uso dessa malha ainda precisa ser conferida pela coordenação.

@@ -1,12 +1,12 @@
 /* Guarda o sistema no aparelho para abrir e lançar registros sem internet.
    Os dados vão para o servidor pela fila do próprio app quando a conexão volta. */
-const VERSAO = 'msa-v213';
+const VERSAO = 'msa-v217';
 const N = VERSAO.replace(/\D/g, '');   // v167: a página pede css/app.css?v=N e js/tudo.js?v=N (o montar.js põe o número na index.html)
-const ARQUIVOS = ['./', 'index.html', 'css/app.css?v=' + N, 'js/config.js', 'js/tudo.js?v=' + N, 'js/tela/inicio.js?v=' + N, 'js/api-demo.js?v=' + N,
+const ARQUIVOS = ['index.html', 'css/app.css?v=' + N, 'js/config.js', 'js/tudo.js?v=' + N, 'js/tela/inicio.js?v=' + N, 'js/api-demo.js?v=' + N,
   'js/vendor/supabase-2.117.2.js', 'js/vendor/qrcode-generator-2.0.4.js', 'assets/icon-192.png', 'assets/escudo.svg', 'assets/icone.svg', 'assets/mapa-rn.json', 'manifest.webmanifest',
-  'assets/fontes/lexend-latin-wght-normal.woff2', 'assets/fontes/manrope-marca-700.woff2',
+  'assets/fontes/barlow-latin-400-normal.woff2', 'assets/fontes/barlow-latin-500-normal.woff2', 'assets/fontes/barlow-latin-600-normal.woff2', 'assets/fontes/barlow-latin-700-normal.woff2',
   'assets/fontes/eb-garamond-latin-400-normal.woff2', 'assets/fontes/eb-garamond-latin-400-italic.woff2', 'assets/fontes/eb-garamond-latin-700-normal.woff2'];
-const PARTES = ["ajuda-QIKING3R.js","cadastro_link-BWNEIN6V.js","chunk-6UF2WEQN.js","chunk-MWUMWLQV.js","fazenda-LJGPFIB7.js","gestao_tudo-LNKICIUM.js","impressao_qr-6CFTXG3J.js","relatorio_saida-IPNUP4RJ.js"]; /* GERADO pelo montar.js: as partes de js/tela/ (v195) */
+const PARTES = ["ajuda-IC4RXENQ.js","cadastro_link-5FMHHMFS.js","chunk-5BVZFVYR.js","chunk-LBF553ZT.js","fazenda-OZBTHZ6T.js","gestao_tudo-YISREUSX.js","impressao_qr-CZP26DGV.js","relatorio_saida-THCUCKX2.js"]; /* GERADO pelo montar.js: as partes de js/tela/ (v195) */
 /* v195: a tela em partes (js/tela/). O nome de cada parte leva o resumo do conteúdo: a parte que não mudou de uma versão para a outra é
    copiada da cópia antiga do aparelho, sem baixar de novo; só a que mudou vem da internet. */
 const EXTERNOS = [];   // desde a v4 as fontes ficam no próprio sistema
@@ -17,16 +17,31 @@ const pedeMinhaVersao = t => {
   const s = String(t || ''), n = N;
   return s.includes('app.css?v=' + n + '"') && (s.includes('tudo.js?v=' + n + '"') || s.includes('simulacao.js?v=' + n + '"'));
 };
-// cada versão nova baixa tudo de novo, sem passar pelo cache do navegador (senão podia guardar arquivo velho)
-self.addEventListener('install', e => e.waitUntil(caches.open(VERSAO)
-  .then(c => c.addAll(ARQUIVOS.map(u => new Request(u, { cache: 'reload' })))
-    .then(() => Promise.all(PARTES.map(f => 'js/tela/' + f).map(u => caches.match(u).then(r => (r && r.ok ? c.put(u, r) : fetch(new Request(u, { cache: 'reload' })).then(x => { if (!x.ok) throw new Error(u + ': ' + x.status); return c.put(u, x); })))))))
+/* auditoria de 11/12/2026 (04-A1, 04-A2): na PRIMEIRA instalação os arquivos vêm do cache do navegador (a página acabou de baixá-los;
+   antes o 'reload' baixava tudo de novo: ~370 KB a mais). Numa versão nova, o que não leva a versão no endereço vem da internet sem
+   passar pelo cache do navegador (senão podia guardar arquivo velho), e as bibliotecas e fontes, cujo nome já diz o conteúdo, são
+   copiadas da cópia anterior do aparelho. */
+const FIXOS = u => /^js\/vendor\/.+-\d[\d.]*\.js$|^assets\/fontes\//.test(u);
+const baixar = async (u, primeira) => {
+  const r = FIXOS(u) ? await caches.match(u) : null;
+  if (r && r.ok) return r;
+  const x = await fetch(new Request(u, { cache: primeira || /\?v=/.test(u) ? 'default' : 'reload' }));
+  if (!x.ok) throw new Error(u + ': ' + x.status);
+  return x;
+};
+async function instalar() {
+  const primeira = !(await caches.keys()).some(k => /^msa-v/.test(k) && k !== VERSAO);
+  const c = await caches.open(VERSAO);
+  await Promise.all(ARQUIVOS.map(u => baixar(u, primeira).then(x => c.put(u, x))));
+  /* v195: a parte da tela que não mudou de uma versão para a outra é copiada da cópia antiga do aparelho */
+  await Promise.all(PARTES.map(f => 'js/tela/' + f).map(u => caches.match(u).then(r => (r && r.ok ? c.put(u, r)
+    : fetch(new Request(u, { cache: primeira ? 'default' : 'reload' })).then(x => { if (!x.ok) throw new Error(u + ': ' + x.status); return c.put(u, x); })))));
   /* a index.html baixada tem de ser desta versão: se o site ainda está sendo publicado (página velha com o service worker novo), a
      instalação falha e tenta de novo na próxima verificação, em vez de guardar uma mistura */
-  .then(() => caches.open(VERSAO)).then(c => c.match('index.html')).then(r => r && r.text())
-  .then(t => { if (!pedeMinhaVersao(t)) throw new Error('index.html não é da versão ' + VERSAO); })
-  .then(() => self.skipWaiting())
-  .catch(x => caches.delete(VERSAO).then(() => { throw x; }))));
+  const r = await c.match('index.html');
+  if (!pedeMinhaVersao(r && (await r.text()))) throw new Error('index.html não é da versão ' + VERSAO);
+}
+self.addEventListener('install', e => e.waitUntil(instalar().then(() => self.skipWaiting()).catch(x => caches.delete(VERSAO).then(() => { throw x; }))));
 /* R24: só apaga as cópias deste sistema (msa-v…) de versões anteriores; cache de outro site da mesma origem não é tocado */
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^msa-v/.test(k) && k !== VERSAO).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 /* R9/R25: só resposta boa (ok) entra no cache, e falha ao gravar (aparelho cheio) não derruba a resposta; resposta de outra origem sem
