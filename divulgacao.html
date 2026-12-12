@@ -139,7 +139,14 @@ a { color: var(--accent); }
 .numeros li + li { padding-left: 24px; border-left: 2px solid var(--line); }
 .numeros b { display: block; font-size: clamp(2.75rem, 6vw, 4rem); line-height: 1; font-variant-numeric: tabular-nums; }
 .numeros span { display: block; margin-top: 8px; font-size: 1rem; line-height: 1.35; color: var(--muted); max-width: 16em; }
-@media (max-width: 38.75em) { .numeros ul { grid-template-columns: 1fr; } .numeros li, .numeros li + li { padding: 20px 0; border-left: 0; } .numeros li + li { border-top: 2px solid var(--line); } }
+/* celular (12/12/2026, Diretor-Geral com print do iPhone: "não tá legal"): número à esquerda e o texto ao lado, em vez de um embaixo do outro */
+@media (max-width: 38.75em) {
+  .numeros ul { grid-template-columns: 1fr; }
+  .numeros li, .numeros li + li { display: grid; grid-template-columns: 2.4rem 1fr; column-gap: 16px; align-items: center; padding: 16px 0; border-left: 0; }
+  .numeros li + li { border-top: 2px solid var(--line); }
+  .numeros b { font-size: 2.5rem; text-align: center; }
+  .numeros span { margin-top: 0; max-width: none; font-size: 0.9375rem; }
+}
 
 section.bloco { padding: 88px 0; }
 section.bloco.fundo { background: var(--surface); border-block: 2px solid var(--borda); }
@@ -443,6 +450,18 @@ footer :focus-visible { outline-color: var(--brinco); }
   }
   window.addEventListener('scroll', function () { if (!espera) { espera = true; requestAnimationFrame(aoRolar); } }, { passive: true });
   aoRolar();
+
+  /* "#inicio" não fica no endereço: o logo e "Voltar ao início" levam ao começo e o endereço continua limpo (12/12/2026) */
+  function semInicio() { if (location.hash === '#inicio' && history.replaceState) history.replaceState(null, '', location.pathname + location.search); }
+  semInicio();
+  [].forEach.call(document.querySelectorAll('a[href="#inicio"]'), function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: cine ? 'smooth' : 'auto' });
+      var h = document.getElementById('inicio'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+      semInicio();
+    });
+  });
 
   /* voltar ao topo */
   btn.addEventListener('click', function () {
