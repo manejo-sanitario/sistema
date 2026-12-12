@@ -232,8 +232,13 @@ section.bloco.fundo { background: var(--surface); border-block: 2px solid var(--
   html body :is(.hero, .faixa-cta) .acoes { display: grid; grid-template-columns: repeat(2, minmax(0, 19.5rem)); gap: 16px; }
   html body :is(.hero, .faixa-cta) .acoes .btn { width: 100%; }
 }
+/* faixa final no iPad deitado e no computador (12/12/2026, Diretor-Geral: "posicione melhor iPad horizontal"): uma coluna só, como a abertura —
+   título, texto e botões alinhados à esquerda, um embaixo do outro (com o texto à direita ele ficava solto no alto) */
 @media (min-width: 60em) {
-  html body .faixa-cta .acoes { grid-column: 1 / -1; grid-row: 3; margin-top: 40px; }
+  html body .faixa-cta .wrap { display: block; }
+  html body .faixa-cta h2 { max-width: 13em; text-wrap: balance; }
+  html body .faixa-cta p { margin-top: 20px; max-width: 40em; }
+  html body .faixa-cta .acoes { margin-top: 32px; }
 }
 /* computador (12/12/2026, Diretor-Geral: "essa ocupação de espaço tá boa?"): título à esquerda, texto e botões à direita; sem a metade vazia */
 @media (min-width: 60em) {
