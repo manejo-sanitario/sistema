@@ -225,6 +225,16 @@ section.bloco.fundo { background: var(--surface); border-block: 2px solid var(--
 .faixa-cta :focus-visible { outline-color: #161616; }
 .faixa-cta p { margin-top: 20px; max-width: 36em; }
 @media (max-width: 38.75em) { .faixa-cta .acoes .btn { flex: 1 1 100%; } }
+/* os 4 botões (abertura e faixa final) com o mesmo tamanho e a mesma posição, do tablet ao computador (12/12/2026, Diretor-Geral: "esses botões
+   não seguem padrão; poderiam ocupar espaço" e "esses 4 botões mais largos e padronizados em posição e tamanho"): dois de 19,5rem (312 px) lado a lado,
+   alinhados à esquerda; na faixa final do computador os botões descem para a linha de baixo, na largura da página */
+@media (min-width: 38.8125em) {
+  html body :is(.hero, .faixa-cta) .acoes { display: grid; grid-template-columns: repeat(2, minmax(0, 19.5rem)); gap: 16px; }
+  html body :is(.hero, .faixa-cta) .acoes .btn { width: 100%; }
+}
+@media (min-width: 60em) {
+  html body .faixa-cta .acoes { grid-column: 1 / -1; grid-row: 3; margin-top: 40px; }
+}
 /* computador (12/12/2026, Diretor-Geral: "essa ocupação de espaço tá boa?"): título à esquerda, texto e botões à direita; sem a metade vazia */
 @media (min-width: 60em) {
   .faixa-cta { padding: 80px 0; }
