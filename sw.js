@@ -1,12 +1,11 @@
 /* Guarda o sistema no aparelho para abrir e lançar registros sem internet.
    Os dados vão para o servidor pela fila do próprio app quando a conexão volta. */
-const VERSAO = 'msa-v228';
+const VERSAO = 'msa-v229';
 const N = VERSAO.replace(/\D/g, '');   // v167: a página pede css/app.css?v=N e js/tudo.js?v=N (o montar.js põe o número na index.html)
 const ARQUIVOS = ['index.html', 'css/app.css?v=' + N, 'js/config.js', 'js/tudo.js?v=' + N, 'js/tela/inicio.js?v=' + N, 'js/api-demo.js?v=' + N,
-  'js/vendor/supabase-2.117.2.js', 'js/vendor/qrcode-generator-2.0.4.js', 'assets/icon-192.png', 'assets/escudo.svg', 'assets/icone.svg', 'assets/mapa-rn.json', 'manifest.webmanifest',
-  'assets/fontes/barlow-latin-400-normal.woff2', 'assets/fontes/barlow-latin-500-normal.woff2', 'assets/fontes/barlow-latin-600-normal.woff2', 'assets/fontes/barlow-latin-700-normal.woff2',
-  'assets/fontes/eb-garamond-latin-400-normal.woff2', 'assets/fontes/eb-garamond-latin-400-italic.woff2', 'assets/fontes/eb-garamond-latin-700-normal.woff2'];
-const PARTES = ["ajuda-KUY2MENW.js","cadastro_link-VURYD5NP.js","chunk-6O56FQNF.js","chunk-KJIBW25M.js","fazenda-FFXKYFF6.js","gestao_tudo-7FY7X4LY.js","impressao_qr-US6CQKZY.js","relatorio_saida-5SL3RMWQ.js"]; /* GERADO pelo montar.js: as partes de js/tela/ (v195) */
+  'js/vendor/supabase-2.117.2.js', 'js/vendor/qrcode-generator-2.0.4.js', 'assets/icon-192.png', 'assets/badge-96.png', 'assets/escudo.svg', 'assets/icone.svg', 'assets/mapa-rn.json', 'manifest.webmanifest',
+  'assets/fontes/barlow-latin-400-normal.woff2', 'assets/fontes/barlow-latin-500-normal.woff2', 'assets/fontes/barlow-latin-600-normal.woff2', 'assets/fontes/barlow-latin-700-normal.woff2'];
+const PARTES = ["ajuda-H3J5QSDK.js","cadastro_link-D7UKDHWA.js","chunk-R32A7JIG.js","chunk-XAET3TAM.js","fazenda-MY4UHO4N.js","gestao_tudo-J2JVA3JQ.js","impressao_qr-BF6AUZLC.js","relatorio_saida-YBQ3AEWD.js"]; /* GERADO pelo montar.js: as partes de js/tela/ (v195) */
 /* v195: a tela em partes (js/tela/). O nome de cada parte leva o resumo do conteúdo: a parte que não mudou de uma versão para a outra é
    copiada da cópia antiga do aparelho, sem baixar de novo; só a que mudou vem da internet. */
 const EXTERNOS = [];   // desde a v4 as fontes ficam no próprio sistema
@@ -94,7 +93,7 @@ const abaDoAviso = tag => ABA_DO_AVISO[String(tag || '')] || '';
 /* 05/11/2026: avisos no celular. O servidor manda só { titulo, corpo, tag } (sem nome de animal nem de pessoa). Tocar no aviso abre o sistema. */
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { corpo: e.data ? e.data.text() : '' }; }
-  const op = { body: String(d.corpo || '').slice(0, 200), icon: 'assets/icon-192.png', badge: 'assets/icon-192.png', data: { url: './' + (abaDoAviso(d.tag) ? '#' + abaDoAviso(d.tag) : ''), aba: abaDoAviso(d.tag) }, lang: 'pt-BR' };
+  const op = { body: String(d.corpo || '').slice(0, 200), icon: 'assets/icon-192.png', badge: 'assets/badge-96.png', data: { url: './' + (abaDoAviso(d.tag) ? '#' + abaDoAviso(d.tag) : ''), aba: abaDoAviso(d.tag) }, lang: 'pt-BR' };
   if (d.tag) { op.tag = String(d.tag).slice(0, 60); op.renotify = true; }   // o mesmo assunto troca o aviso anterior em vez de empilhar
   const titulo = String(d.titulo || 'Manejo Sanitário').slice(0, 60);
   /* além da notificação, avisa a página aberta (ela busca os dados novos na hora) */
