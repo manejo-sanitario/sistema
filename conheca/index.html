@@ -118,6 +118,21 @@ a { color: var(--accent); }
 .sobre::before { content: ""; width: 28px; height: 4px; background: var(--brinco); }
 .hero h1 { font-size: clamp(2.5rem, 7vw, 5.25rem); margin: 16px 0 20px; letter-spacing: -.025em; line-height: 1.02; }
 .hero p.lead { font-size: clamp(1.125rem, 2.2vw, 1.375rem); color: #ecece7; max-width: 32em; }
+/* auditoria de 12/12: celular deitado (tela baixa) com a abertura do tamanho da tela e o título e os botões na primeira tela; letra do
+   aparelho a 200% no celular estreito sem partir "Rebanho"; TV e monitor 4K com a página aumentada, como o sistema */
+@media (max-height: 30em) and (orientation: landscape) {
+  html body .hero { min-height: calc(100svh - 56px); }
+  html body .hero .wrap { padding: 16px 0 16px; }
+  html body .hero h1 { font-size: clamp(1.5rem, 4.5vw, 2.25rem); margin: 6px 0 8px; }
+  html body .hero p.lead { font-size: 0.9375rem; line-height: 1.45; }
+  html body .hero .acoes { margin-top: 12px; flex-wrap: nowrap; }
+  html body .hero .acoes .btn { padding-block: 10px; }
+  .hero-foto img { object-position: 50% 75%; }
+}
+.hero h1 { overflow-wrap: normal; hyphens: manual; }
+@media (max-width: 22em) { .hero h1 { font-size: 2rem; } }
+@media (min-width: 150em) { html { zoom: 1.25; } }
+@media (min-width: 200em) { html { zoom: 2; } }
 .hero .acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
 .hero .btn { background: var(--brinco); border-color: var(--brinco); color: #161616; }
 .hero .btn.vazado { background: transparent; border-color: #fff; color: #fff; }
