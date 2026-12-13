@@ -320,11 +320,11 @@ section.bloco.fundo { background: var(--surface); border-block: var(--borda) sol
 .cartao h3 { font-size: var(--d-t-xl); margin-bottom: var(--esp-2); }
 .cartao p { color: var(--muted); font-size: var(--d-t-md); }
 
-/* efeitos só com mouse (12/12/2026, pedido do Diretor-Geral): cursor acompanhante quadrado, brilho amarelo que segue o mouse no cartão,
+/* efeitos só com mouse (12/12/2026, pedido do Diretor-Geral): cursor acompanhante redondo, como o do Saberes que Cultivam, brilho amarelo que segue o mouse no cartão,
    cartão que inclina pouco e botão que acompanha o mouse; no toque, no teclado, com "reduzir movimento" ou economia de dados, nada disso liga */
-.cursor { position: fixed; left: 0; top: 0; z-index: 200; width: var(--esp-8); height: var(--esp-8); margin: calc(var(--esp-4) * -1) 0 0 calc(var(--esp-4) * -1); border: var(--borda) solid var(--ink); pointer-events: none; opacity: 0; transition: opacity .2s, width .2s, height .2s, margin .2s, border-color .2s; }
+.cursor { position: fixed; left: 0; top: 0; z-index: 200; width: var(--esp-9); height: var(--esp-9); margin: calc(var(--esp-4) * -1 - var(--esp-0-5)) 0 0 calc(var(--esp-4) * -1 - var(--esp-0-5)); border: var(--borda) solid var(--brinco); border-radius: var(--raio-circulo); pointer-events: none; opacity: 0; transition: opacity .2s, width .2s, height .2s, margin .2s, background-color .2s; }
 .cursor.on { opacity: .8; }
-.cursor.sobre { width: var(--esp-14); height: var(--esp-14); margin: calc(var(--esp-7) * -1) 0 0 calc(var(--esp-7) * -1); border-color: var(--brinco); }
+.cursor.no-link { width: var(--esp-14); height: var(--esp-14); margin: calc(var(--esp-7) * -1) 0 0 calc(var(--esp-7) * -1); background-color: color-mix(in srgb, var(--brinco) 28%, transparent); }
 @media (hover: none), (pointer: coarse) { .cursor { display: none; } }
 .enfeite .cartao { background-image: radial-gradient(circle at var(--x, -999px) var(--y, -999px), color-mix(in srgb, var(--brinco) 24%, transparent) 0, transparent 170px); transition: transform .18s ease-out, border-color .18s; }
 .enfeite .cartao:hover { border-top-color: var(--brinco); }
@@ -794,7 +794,7 @@ footer :focus-visible { outline-color: var(--brinco); }
     window.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') { cur.classList.remove('on'); return; }
       mx = e.clientX; my = e.clientY; cur.classList.add('on');
-      cur.classList.toggle('sobre', !!(e.target.closest && e.target.closest('a, button')));
+      cur.classList.toggle('no-link', !!(e.target.closest && e.target.closest('a, button')));
       if (!rodando) { rodando = true; requestAnimationFrame(seguir); }
     }, { passive: true });
     document.addEventListener('pointerleave', function () { cur.classList.remove('on'); });
