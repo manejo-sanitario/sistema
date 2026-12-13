@@ -57,6 +57,15 @@
   --veu-90: rgba(10,10,10,0.9);
   --sombra-texto: rgba(0,0,0,0.8);
   --foto-fundo: #262622;
+  --grade: rgba(22,22,22,0.055);
+  --varredura: rgba(255,255,255,0.04);
+  --hud-fundo: rgba(10,10,10,0.84);
+  --hud-fio: rgba(255,255,255,0.16);
+  --hud-texto: #EDEDE6;
+  --hud-mudo: #BDBDB5;
+  --hud-rodape: #9A9A93;
+  --vivo: #7FD08A;
+  --ativo: #1C7538;
   --esp-px: 1px;
   --esp-0-5: 2px;
   --esp-1: 4px;
@@ -93,6 +102,7 @@
   --linha-papel: 0.6pt;
   --linha-corte: 0.2mm;
   --linha-ficha: 1.2px;
+  --d-t-2xs: 0.6875rem;
   --d-t-xs: 0.8125rem;
   --d-t-sm: 0.875rem;
   --d-t-base: 0.9375rem;
@@ -148,6 +158,15 @@
     --veu-90: rgba(10,10,10,0.9);
     --sombra-texto: rgba(0,0,0,0.8);
     --foto-fundo: #262622;
+    --grade: rgba(236,236,231,0.05);
+    --varredura: rgba(255,255,255,0.04);
+    --hud-fundo: rgba(10,10,10,0.84);
+    --hud-fio: rgba(255,255,255,0.16);
+    --hud-texto: #EDEDE6;
+    --hud-mudo: #BDBDB5;
+    --hud-rodape: #9A9A93;
+    --vivo: #7FD08A;
+    --ativo: #7FD08A;
     color-scheme: dark;
   }
 }
@@ -183,6 +202,15 @@
   --veu-90: rgba(10,10,10,0.9);
   --sombra-texto: rgba(0,0,0,0.8);
   --foto-fundo: #262622;
+  --grade: rgba(236,236,231,0.05);
+  --varredura: rgba(255,255,255,0.04);
+  --hud-fundo: rgba(10,10,10,0.84);
+  --hud-fio: rgba(255,255,255,0.16);
+  --hud-texto: #EDEDE6;
+  --hud-mudo: #BDBDB5;
+  --hud-rodape: #9A9A93;
+  --vivo: #7FD08A;
+  --ativo: #7FD08A;
   color-scheme: dark;
 }
 /* @tokens fim */
@@ -334,21 +362,6 @@ section.bloco.fundo { background: var(--surface); border-block: var(--borda) sol
 .galeria { padding: var(--esp-20) 0 var(--esp-16); background: var(--grafite); color: var(--branco); }
 .galeria .rotulo { color: var(--foto-texto-3); }
 .galeria h2 { color: var(--branco); margin-bottom: 0; }
-.gal-topo { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--esp-5); flex-wrap: wrap; }
-.gal-ctl { display: flex; align-items: center; gap: var(--esp-2-5); }
-.gal-ctl button { width: 52px; height: 52px; display: grid; place-items: center; background: transparent; color: var(--branco); border: var(--borda) solid var(--branco); font: inherit; font-size: var(--d-t-2xl); cursor: pointer; }
-.gal-ctl button:disabled { opacity: .35; cursor: default; }
-@media (hover: hover) { .gal-ctl button:not(:disabled):hover { background: var(--branco); color: var(--grafite); } }
-.gal-n { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; color: var(--foto-texto-1); }
-.galeria :focus-visible { outline-color: var(--brinco); }
-.trilho { display: flex; gap: var(--esp-4); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--esp-4), (100% - var(--largura-pagina)) / 2); padding: var(--esp-8) max(var(--esp-4), (100% - var(--largura-pagina)) / 2) var(--esp-5); margin: 0; list-style: none; scrollbar-width: thin; scrollbar-color: var(--rolagem) transparent; overscroll-behavior-x: contain; cursor: grab; }
-.trilho.arrasta { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-.trilho li { flex: 0 0 min(78vw, var(--largura-foto)); scroll-snap-align: start; }
-.trilho li:last-child { margin-right: max(0, calc(100vw - 2 * max(var(--esp-4), (100vw - var(--largura-pagina)) / 2) - min(78vw, var(--largura-foto)))); } /* espaço no fim: a última foto também chega ao começo, e as setas andam de uma em uma */
-.trilho figure { margin: 0; }
-.trilho img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: var(--borda) solid var(--fio-escuro); background: var(--foto-fundo); -webkit-user-drag: none; }
-.trilho figcaption { margin-top: var(--esp-3); font-size: var(--d-t-md); color: var(--foto-texto-2); }
-.trilho figcaption b { color: var(--branco); font-weight: 600; }
 
 /* trilha da rastreabilidade */
 .trilha { list-style: none; margin: var(--esp-10) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: p; }
@@ -435,7 +448,71 @@ footer :focus-visible { outline-color: var(--brinco); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .cine .rev { opacity: 1; transform: none; }
 }
-@media print { .topo, .topo-btn, .gal-ctl, .cursor { display: none; } .cine .rev { opacity: 1; transform: none; } .hero-foto img { animation: none; } }
+@media print { .topo, .topo-btn, .cursor { display: none; } .cine .rev { opacity: 1; transform: none; } .hero-foto img { animation: none; } }
+
+/* ===== Direção "Instrumento de campo" (13/12/2026, Diretor-Geral: "mais futurística" → "faça todas as adequações sugeridas"):
+   papel milimetrado, rótulos em letra de máquina, painel de leitura na abertura, números como régua, fotos em mosaico. Corpo claro. ===== */
+.hero, .numeros, .bloco, .galeria, .faixa-cta { --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+main { background-color: var(--bg); background-image: linear-gradient(var(--grade) var(--borda-fina), transparent var(--borda-fina)), linear-gradient(90deg, var(--grade) var(--borda-fina), transparent var(--borda-fina)); background-size: 40px 40px; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(0deg, var(--varredura) 0 1px, transparent 1px 3px); }
+.hero .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--esp-12); }
+.hero .sobre, .rotulo { font-family: var(--mono); text-transform: uppercase; letter-spacing: .18em; font-size: var(--d-t-xs); }
+.hero h1::after { content: ""; display: inline-block; width: .42em; height: .09em; margin-left: .08em; background: var(--brinco); }
+.cine .hero h1::after { animation: pisca 1.1s steps(1) infinite; }
+@keyframes pisca { 50% { opacity: 0; } }
+.hero-leg { font-family: var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--brinco); }
+.hud { flex: 0 0 340px; margin-bottom: var(--esp-7); position: relative; background: var(--hud-fundo); color: var(--hud-texto); border: var(--borda-fina) solid var(--hud-fio); border-top: var(--borda-forte) solid var(--brinco); font-family: var(--mono); font-size: var(--d-t-sm); }
+.hud::before, .hud::after { content: ""; position: absolute; bottom: calc(var(--esp-2) * -1); width: 14px; height: 14px; border: var(--borda) solid var(--brinco); }
+.hud::before { left: calc(var(--esp-2) * -1); border-right: 0; border-top: 0; }
+.hud::after { right: calc(var(--esp-2) * -1); border-left: 0; border-top: 0; }
+.hud .hud-t { display: flex; justify-content: space-between; gap: var(--esp-3); margin: 0; padding: var(--esp-3) var(--esp-4); border-bottom: var(--borda-fina) solid var(--hud-fio); text-transform: uppercase; letter-spacing: .14em; font-size: var(--d-t-2xs); color: var(--hud-mudo); }
+.hud .hud-t b { color: var(--vivo); font-weight: 500; white-space: nowrap; }
+.hud dl { margin: 0; padding: var(--esp-1-5) var(--esp-4) var(--esp-2-5); }
+.hud dl div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--esp-3); padding: var(--esp-2-5) 0; border-bottom: var(--borda-fina) dashed var(--hud-fio); }
+.hud dl div:last-child { border-bottom: 0; }
+.hud dt { color: var(--hud-mudo); }
+.hud dd { margin: 0; font-size: var(--d-t-lg); color: var(--branco); font-variant-numeric: tabular-nums; }
+.hud dd.ok { color: var(--vivo); } .hud dd.am { color: var(--brinco); }
+.hud-barra { height: 4px; margin: 0 var(--esp-4) var(--esp-3-5); background: var(--hud-fio); }
+.hud-barra i { display: block; width: 89%; height: 100%; background: var(--vivo); }
+.hud .hud-r { margin: 0; padding: var(--esp-2) var(--esp-4); border-top: var(--borda-fina) solid var(--hud-fio); text-transform: uppercase; letter-spacing: .1em; font-size: var(--d-t-2xs); color: var(--hud-rodape); }
+@media (max-width: 60em) { .hud { display: none; } .leg-cod { display: none; } }
+.numeros { background: var(--grafite); color: var(--hud-texto); border-bottom: var(--borda-forte) solid var(--brinco); }
+.numeros b { font-family: var(--mono); font-weight: 500; color: var(--brinco); }
+.numeros span { color: var(--foto-texto-3); }
+.numeros li + li { border-left-color: var(--fio-escuro); }
+.numeros li { background-image: repeating-linear-gradient(90deg, var(--fio-escuro) 0 1px, transparent 1px 10px); background-size: 100% 8px; background-repeat: no-repeat; background-position: 0 100%; }
+@media (max-width: 40em) { .numeros li + li { border-top-color: var(--fio-escuro); } }
+.rotulo { display: flex; align-items: center; gap: var(--esp-2-5); color: var(--ink); }
+.rotulo::before { content: ""; flex: 0 0 auto; width: 10px; height: 10px; background: var(--brinco); box-shadow: inset 0 0 0 var(--borda) var(--ink); }
+.galeria .rotulo { color: var(--foto-texto-1); }
+.cartao { position: relative; border-top-color: var(--brinco); }
+.cartao::after { content: "● ATIVO"; position: absolute; top: var(--esp-3); right: var(--esp-3-5); font-family: var(--mono); font-size: var(--d-t-2xs); letter-spacing: .14em; color: var(--ativo); }
+.cartao h3 { padding-right: var(--esp-16); }
+.tela { position: relative; }
+.tela::before, .tela::after { content: ""; position: absolute; top: calc(var(--esp-2-5) * -1); width: 18px; height: 18px; border: var(--borda) solid var(--ink); pointer-events: none; z-index: 1; }
+.tela::before { left: calc(var(--esp-2-5) * -1); border-right: 0; border-bottom: 0; }
+.tela::after { right: calc(var(--esp-2-5) * -1); border-left: 0; border-bottom: 0; }
+.faixa-cta { background-image: repeating-linear-gradient(135deg, var(--grafite) 0 14px, transparent 14px 28px); background-size: 100% 10px; background-repeat: no-repeat; }
+.mosaico { list-style: none; margin: var(--esp-10) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: var(--esp-3); grid-template-areas: "a a b c" "a a d d" "e f g g"; }
+.mosaico .m-a { grid-area: a; } .mosaico .m-b { grid-area: b; } .mosaico .m-c { grid-area: c; } .mosaico .m-d { grid-area: d; }
+.mosaico .m-e { grid-area: e; } .mosaico .m-f { grid-area: f; } .mosaico .m-g { grid-area: g; }
+.mosaico figure { position: relative; margin: 0; height: 100%; overflow: hidden; background: var(--foto-fundo); }
+.mosaico img { display: block; width: 100%; height: 100%; object-fit: cover; border: var(--borda) solid var(--fio-escuro); }
+.cine .mosaico img { transition: transform .4s ease; }
+@media (hover: hover) { .cine .mosaico figure:hover img { transform: scale(1.04); } }
+.mosaico figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--esp-7) var(--esp-3-5) var(--esp-3); background: linear-gradient(0deg, var(--veu-90), var(--veu-0)); font-size: var(--d-t-sm); line-height: 1.35; color: var(--foto-texto-2); }
+.mosaico figcaption b { color: var(--branco); font-weight: 600; }
+.mosaico .m-cod { position: absolute; top: var(--esp-2-5); left: var(--esp-2-5); padding: var(--esp-0-5) var(--esp-1-5); font-family: var(--mono); font-size: var(--d-t-2xs); letter-spacing: .14em; color: var(--grafite); background: var(--brinco); }
+.mosaico .m-a figure::before, .mosaico .m-a figure::after { content: ""; position: absolute; z-index: 1; right: var(--esp-3); width: 22px; height: 22px; border: var(--borda) solid var(--brinco); }
+.mosaico .m-a figure::before { top: var(--esp-3); border-left: 0; border-bottom: 0; }
+.mosaico .m-a figure::after { bottom: var(--esp-3); border-left: 0; border-top: 0; }
+.mosaico .m-a figcaption { font-size: var(--d-t-md); padding: var(--esp-10) var(--esp-5) var(--esp-4); }
+@media (max-width: 48em) {
+  .mosaico { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; gap: var(--esp-2); grid-template-areas: "a a" "a a" "b c" "d e" "f g"; }
+  .mosaico figcaption { font-size: var(--d-t-xs); padding: var(--esp-5) var(--esp-2-5) var(--esp-2); }
+  .mosaico figcaption b { display: block; }
+}
 </style>
 </head>
 <body>
@@ -474,8 +551,19 @@ footer :focus-visible { outline-color: var(--brinco); }
           <a class="btn vazado" href="#campo">Ver o que o sistema faz <span aria-hidden="true">↓</span></a>
         </div>
       </div>
+      <aside class="hud" aria-label="Exemplo de leitura de um setor, com dados fictícios">
+        <p class="hud-t"><span>Setor · Caprinocultura</span><b>● ao vivo</b></p>
+        <dl>
+          <div><dt>Animais ativos</dt><dd>47</dd></div>
+          <div><dt>FAMACHA 1–2</dt><dd class="ok">89%</dd></div>
+          <div><dt>Em carência</dt><dd class="am">2 até 18/12</dd></div>
+          <div><dt>Calendário</dt><dd>em dia</dd></div>
+        </dl>
+        <div class="hud-barra" aria-hidden="true"><i></i></div>
+        <p class="hud-r">Dados de exemplo · demonstração</p>
+      </aside>
     </div>
-    <p class="hero-leg" aria-hidden="true">Caprinocultura do campus</p>
+    <p class="hero-leg" aria-hidden="true"><span class="leg-cod">CAM-01 · 5°37′S 37°48′W · </span>Caprinocultura do campus</p>
   </section>
 
   <section class="numeros" aria-label="O projeto em números">
@@ -505,26 +593,19 @@ footer :focus-visible { outline-color: var(--brinco); }
   </section>
 
   <section class="galeria" id="fotos" aria-labelledby="gal-t">
-    <div class="wrap gal-topo">
-      <div>
-        <p class="rotulo rev">Fazenda-escola</p>
-        <h2 class="rev" id="gal-t">Onde o trabalho acontece.</h2>
-      </div>
-      <div class="gal-ctl rev" aria-label="Navegar pelas fotos" role="group">
-        <button type="button" id="gal-ant" aria-label="Foto anterior"><span aria-hidden="true">←</span></button>
-        <span class="gal-n" id="gal-n" aria-live="polite">1 de 7</span>
-        <button type="button" id="gal-prox" aria-label="Próxima foto"><span aria-hidden="true">→</span></button>
-      </div>
+    <div class="wrap">
+      <p class="rotulo rev">Fazenda-escola</p>
+      <h2 class="rev" id="gal-t">Onde o trabalho acontece.</h2>
+      <ul class="mosaico">
+      <li class="m-a"><figure><img src="assets/divulgacao/foto-cabra.webp" alt="Cabra de pelagem marrom caminhando no capim alto" width="1120" height="747" loading="lazy"><figcaption><b>Caprinocultura.</b> O rebanho no pasto irrigado.</figcaption><span class="m-cod" aria-hidden="true">CAP-01</span></figure></li>
+      <li class="m-b"><figure><img src="assets/divulgacao/foto-palma.webp" alt="Fileiras de palma forrageira na terra, com um trator ao fundo" width="1120" height="747" loading="lazy"><figcaption><b>Palma forrageira.</b> Comida do rebanho na seca.</figcaption><span class="m-cod" aria-hidden="true">FOR-02</span></figure></li>
+      <li class="m-c"><figure><img src="assets/divulgacao/foto-banana.webp" alt="Cacho de banana verde no pé" width="1120" height="747" loading="lazy"><figcaption><b>Bananal.</b> A produção da fazenda entra nos números do campus.</figcaption><span class="m-cod" aria-hidden="true">FRU-03</span></figure></li>
+      <li class="m-d"><figure><img src="assets/divulgacao/foto-cabras.webp" alt="Duas cabras pastando ao longe no capim verde, com a caatinga ao fundo" width="1120" height="747" loading="lazy"><figcaption><b>Pastejo.</b> Cada lote com o seu calendário sanitário.</figcaption><span class="m-cod" aria-hidden="true">CAP-04</span></figure></li>
+      <li class="m-e"><figure><img src="assets/divulgacao/foto-coco.webp" alt="Cocos verdes no coqueiro, vistos de baixo" width="1120" height="747" loading="lazy"><figcaption><b>Coqueiral.</b> Fruta colhida e registrada no sistema.</figcaption><span class="m-cod" aria-hidden="true">FRU-05</span></figure></li>
+      <li class="m-f"><figure><img src="assets/divulgacao/foto-palmaperto.webp" alt="Raquete de palma forrageira de perto, com o campo desfocado atrás" width="1120" height="747" loading="lazy"><figcaption><b>Do campo ao cocho.</b> A palma que vira silagem e ração.</figcaption><span class="m-cod" aria-hidden="true">FOR-06</span></figure></li>
+      <li class="m-g"><figure><img src="assets/divulgacao/foto-irrigacao.webp" alt="Aspersor de irrigação no pasto verde" width="1120" height="747" loading="lazy"><figcaption><b>Irrigação.</b> O pasto verde também no semiárido.</figcaption><span class="m-cod" aria-hidden="true">IRR-07</span></figure></li>
+      </ul>
     </div>
-    <ul class="trilho" id="trilho" tabindex="0" aria-label="Fotos da fazenda-escola. Use as setas para passar.">
-      <li><figure><img src="assets/divulgacao/foto-cabra.webp" alt="Cabra de pelagem marrom caminhando no capim alto" width="1120" height="747" loading="lazy" draggable="false"><figcaption><b>Caprinocultura.</b> O rebanho no pasto irrigado.</figcaption></figure></li>
-      <li><figure><img src="assets/divulgacao/foto-palma.webp" alt="Fileiras de palma forrageira na terra, com um trator ao fundo" width="1120" height="747" loading="lazy" draggable="false"><figcaption><b>Palma forrageira.</b> Comida do rebanho na seca.</figcaption></figure></li>
-      <li><figure><img src="assets/divulgacao/foto-banana.webp" alt="Cacho de banana verde no pé" width="1120" height="747" loading="lazy" draggable="false"><figcaption><b>Bananal.</b> A produção da fazenda entra nos números do campus.</figcaption></figure></li>
-      <li><figure><img src="assets/divulgacao/foto-cabras.webp" alt="Duas cabras pastando ao longe no capim verde, com a caatinga ao fundo" width="1120" height="747" loading="lazy" draggable="false"><figcaption><b>Pastejo.</b> Cada lote com o seu calendário sanitário.</figcaption></figure></li>
-      <li><figure><img src="assets/divulgacao/foto-coco.webp" alt="Cocos verdes no coqueiro, vistos de baixo" width="1120" height="747" loading="lazy" draggable="false"><figcaption><b>Coqueiral.</b> Fruta colhida e registrada no sistema.</figcaption></figure></li>
-      <li><figure><img src="assets/divulgacao/foto-palmaperto.webp" alt="Raquete de palma forrageira de perto, com o campo desfocado atrás" width="1120" height="747" loading="lazy" draggable="false"><figcaption><b>Do campo ao cocho.</b> A palma que vira silagem e ração.</figcaption></figure></li>
-      <li><figure><img src="assets/divulgacao/foto-irrigacao.webp" alt="Aspersor de irrigação no pasto verde" width="1120" height="747" loading="lazy" draggable="false"><figcaption><b>Irrigação.</b> O pasto verde também no semiárido.</figcaption></figure></li>
-    </ul>
   </section>
 
   <section class="bloco fundo" id="rastro">
@@ -698,65 +779,6 @@ footer :focus-visible { outline-color: var(--brinco); }
     [].forEach.call(document.querySelectorAll('[data-conta]'), function (e) { cont.observe(e); });
   }
 
-  /* faixa de fotos: setas, contador, teclado e arrastar com o mouse; nunca anda sozinha */
-  var tr = document.getElementById('trilho'), fotos = [].slice.call(tr.children);
-  var ant = document.getElementById('gal-ant'), prox = document.getElementById('gal-prox'), num = document.getElementById('gal-n');
-  function atualDaFaixa() {
-    var melhor = 0, dist = Infinity, base = fotos[0].offsetLeft; /* a foto cujo começo está mais perto do ponto rolado */
-    fotos.forEach(function (f, i) { var d = Math.abs(f.offsetLeft - base - tr.scrollLeft); if (d < dist) { dist = d; melhor = i; } });
-    if (tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4) melhor = fotos.length - 1;
-    return melhor;
-  }
-  function marcar() {
-    var i = atualDaFaixa();
-    num.textContent = (i + 1) + ' de ' + fotos.length;
-    ant.disabled = tr.scrollLeft <= 4;
-    prox.disabled = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4;
-  }
-  function irPara(i) {
-    i = Math.max(0, Math.min(fotos.length - 1, i));
-    var alvo = fotos[i].offsetLeft - fotos[0].offsetLeft;
-    tr.scrollTo({ left: alvo, behavior: cine ? 'smooth' : 'auto' });
-  }
-  /* anterior e próxima pela posição rolada, não pelo número da foto: no fim da faixa a última foto não chega ao começo da tela, e
-     "voltar uma" a partir dela não mexia (12/12/2026, Diretor-Geral: "na foto 7 o botão de voltar não funciona") */
-  function vizinha(dir) {
-    var base = fotos[0].offsetLeft, l = tr.scrollLeft, i;
-    if (dir < 0) { for (i = fotos.length - 1; i >= 0; i--) if (fotos[i].offsetLeft - base < l - 4) return i; return 0; }
-    for (i = 0; i < fotos.length; i++) if (fotos[i].offsetLeft - base > l + 4) return i;
-    return fotos.length - 1;
-  }
-  ant.addEventListener('click', function () { irPara(vizinha(-1)); });
-  prox.addEventListener('click', function () { irPara(vizinha(1)); });
-  tr.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); irPara(vizinha(1)); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); irPara(vizinha(-1)); }
-    else if (e.key === 'Home') { e.preventDefault(); irPara(0); }
-    else if (e.key === 'End') { e.preventDefault(); irPara(fotos.length - 1); }
-  });
-  var marcaPend = false;
-  tr.addEventListener('scroll', function () { if (!marcaPend) { marcaPend = true; requestAnimationFrame(function () { marcaPend = false; marcar(); }); } }, { passive: true });
-  window.addEventListener('resize', marcar);
-  /* arrastar com o mouse (no dedo o navegador já faz) */
-  var arr = null;
-  tr.addEventListener('pointerdown', function (e) {
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    arr = { x: e.clientX, l: tr.scrollLeft, mexeu: false, id: e.pointerId };
-  });
-  tr.addEventListener('pointermove', function (e) {
-    if (!arr || e.pointerId !== arr.id) return;
-    var dx = e.clientX - arr.x;
-    if (!arr.mexeu && Math.abs(dx) > 4) { arr.mexeu = true; tr.classList.add('arrasta'); tr.setPointerCapture(e.pointerId); }
-    if (arr.mexeu) tr.scrollLeft = arr.l - dx;
-  });
-  function soltar() {
-    if (!arr) return;
-    var mexeu = arr.mexeu; arr = null;
-    if (mexeu) { tr.classList.remove('arrasta'); irPara(atualDaFaixa()); }
-  }
-  tr.addEventListener('pointerup', soltar);
-  tr.addEventListener('pointercancel', soltar);
-  marcar();
   /* efeitos só com mouse (12/12/2026) */
   var enfeite = cine && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (enfeite) {
