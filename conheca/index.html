@@ -320,6 +320,16 @@ section.bloco.fundo { background: var(--surface); border-block: var(--borda) sol
 .cartao h3 { font-size: var(--d-t-xl); margin-bottom: var(--esp-2); }
 .cartao p { color: var(--muted); font-size: var(--d-t-md); }
 
+/* efeitos só com mouse (12/12/2026, pedido do Diretor-Geral): cursor acompanhante quadrado, brilho amarelo que segue o mouse no cartão,
+   cartão que inclina pouco e botão que acompanha o mouse; no toque, no teclado, com "reduzir movimento" ou economia de dados, nada disso liga */
+.cursor { position: fixed; left: 0; top: 0; z-index: 200; width: var(--esp-8); height: var(--esp-8); margin: calc(var(--esp-4) * -1) 0 0 calc(var(--esp-4) * -1); border: var(--borda) solid var(--ink); pointer-events: none; opacity: 0; transition: opacity .2s, width .2s, height .2s, margin .2s, border-color .2s; }
+.cursor.on { opacity: .8; }
+.cursor.sobre { width: var(--esp-14); height: var(--esp-14); margin: calc(var(--esp-7) * -1) 0 0 calc(var(--esp-7) * -1); border-color: var(--brinco); }
+@media (hover: none), (pointer: coarse) { .cursor { display: none; } }
+.enfeite .cartao { background-image: radial-gradient(circle at var(--x, -999px) var(--y, -999px), color-mix(in srgb, var(--brinco) 24%, transparent) 0, transparent 170px); transition: transform .18s ease-out, border-color .18s; }
+.enfeite .cartao:hover { border-top-color: var(--brinco); }
+.enfeite .btn { transition: transform .15s ease-out, background-color .15s, color .15s; }
+
 /* faixa de fotos do campus: anda pelo dedo, pelo mouse arrastando, pelas setas e pelo teclado; nunca sozinha */
 .galeria { padding: var(--esp-20) 0 var(--esp-16); background: var(--grafite); color: var(--branco); }
 .galeria .rotulo { color: var(--foto-texto-3); }
@@ -425,7 +435,7 @@ footer :focus-visible { outline-color: var(--brinco); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .cine .rev { opacity: 1; transform: none; }
 }
-@media print { .topo, .topo-btn, .gal-ctl { display: none; } .cine .rev { opacity: 1; transform: none; } .hero-foto img { animation: none; } }
+@media print { .topo, .topo-btn, .gal-ctl, .cursor { display: none; } .cine .rev { opacity: 1; transform: none; } .hero-foto img { animation: none; } }
 </style>
 </head>
 <body>
@@ -747,6 +757,48 @@ footer :focus-visible { outline-color: var(--brinco); }
   tr.addEventListener('pointerup', soltar);
   tr.addEventListener('pointercancel', soltar);
   marcar();
+  /* efeitos só com mouse (12/12/2026) */
+  var enfeite = cine && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (enfeite) {
+    raiz.classList.add('enfeite');
+    [].forEach.call(document.querySelectorAll('.cartao'), function (c) {
+      var q = null;
+      c.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse' || q) return;
+        q = requestAnimationFrame(function () {
+          q = null;
+          var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+          c.style.setProperty('--x', x + 'px'); c.style.setProperty('--y', y + 'px');
+          var rx = ((y / r.height) - 0.5) * -5, ry = ((x / r.width) - 0.5) * 5;
+          c.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-2px)';
+        });
+      });
+      c.addEventListener('pointerleave', function () { c.style.transform = ''; c.style.removeProperty('--x'); c.style.removeProperty('--y'); });
+    });
+    [].forEach.call(document.querySelectorAll('.btn'), function (b) {
+      b.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        var r = b.getBoundingClientRect(), dx = Math.max(-5, Math.min(5, (e.clientX - (r.left + r.width / 2)) * 0.06)), dy = Math.max(-4, Math.min(4, (e.clientY - (r.top + r.height / 2)) * 0.12)); /* curto: o botão nunca passa por cima do vizinho */
+        b.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+      });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+      b.addEventListener('blur', function () { b.style.transform = ''; });
+    });
+    var cur = document.createElement('div'), mx = 0, my = 0, ax = 0, ay = 0, rodando = false;
+    cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true'); document.body.appendChild(cur);
+    var seguir = function () {
+      ax += (mx - ax) * 0.2; ay += (my - ay) * 0.2;
+      cur.style.transform = 'translate(' + ax.toFixed(1) + 'px,' + ay.toFixed(1) + 'px)';
+      if (Math.abs(mx - ax) > 0.3 || Math.abs(my - ay) > 0.3) requestAnimationFrame(seguir); else rodando = false;
+    };
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') { cur.classList.remove('on'); return; }
+      mx = e.clientX; my = e.clientY; cur.classList.add('on');
+      cur.classList.toggle('sobre', !!(e.target.closest && e.target.closest('a, button')));
+      if (!rodando) { rodando = true; requestAnimationFrame(seguir); }
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { cur.classList.remove('on'); });
+  }
 })();
 </script>
 </body>
