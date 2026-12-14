@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Política de conteúdo: só roda código deste endereço e só conversa com o Supabase (segunda barreira contra código injetado). -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://viacep.com.br; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -12,12 +11,11 @@
 <meta name="theme-color" content="#1A1A19" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="css/app.css?v=238">
+<link rel="stylesheet" href="css/app.css?v=239">
 <link rel="preload" href="assets/fontes/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fontes/barlow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
-<!-- barra de acessibilidade (eMAG 3.1): primeiro item do Tab, guardada até receber o foco do teclado -->
 <div class="barra-acess" role="navigation" aria-label="Atalhos de acessibilidade"><div class="ba-in">
  <ul><li><button type="button" data-atalho="conteudo" accesskey="1" aria-keyshortcuts="Alt+1">Ir para o conteúdo <kbd>1</kbd></button></li>
   <li data-so-menu><button type="button" data-atalho="menu" accesskey="2" aria-keyshortcuts="Alt+2">Ir para o menu <kbd>2</kbd></button></li>
@@ -27,10 +25,8 @@
 <div class="sim-faixa" role="note" data-reserva><span><b>⚠ Simulação com dados fictícios</b> · data simulada: <b class="sim-dia">00/00/0000</b>. Nada aqui vai para o banco do projeto.</span>
  <span class="sim-ver">Ver em: dez/26 · fev/27 · abr/27 · jun/27 · fim do projeto · sair da simulação</span></div>
 <section id="auth" hidden>
- <!-- foto do campus (v118): só aparece no computador e no tablet, fora da economia de dados, do alto contraste e do modo sol (html[data-foto-ent], posto pelo fotoEntrada em entrada.mjs); no celular não é baixada -->
- <div class="ent-foto" aria-hidden="true"></div>
- <!-- fundo: linhas de pasto em nível, quase invisíveis (decoração; não é lida por leitor de tela) -->
- <svg class="ent-fundo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <div class="ent-foto" aria-hidden="true"></div>
+  <svg class="ent-fundo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <g fill="none" stroke="currentColor" stroke-width="1.5">
    <path d="M-80 640C180 540 420 720 720 610s520-90 880 20"/><path d="M-80 690C190 590 430 770 730 660s520-90 870 20"/><path d="M-80 740C200 640 440 820 740 710s520-90 860 20"/>
    <path d="M-80 790C210 690 450 870 750 760s520-90 850 20"/><path d="M-80 840C220 740 460 920 760 810s520-90 840 20"/>
@@ -48,8 +44,7 @@
    <ul class="ent-set" aria-label="Setores do projeto"><li><i aria-hidden="true">BOV</i><span>Bovinos de leite</span></li><li><i aria-hidden="true">CAP</i><span>Caprinos</span></li><li><i aria-hidden="true">OVI</i><span>Ovinos</span></li><li><i aria-hidden="true">SUI</i><span>Suínos</span></li><li><i aria-hidden="true">AVI</i><span>Aves</span></li><li><i aria-hidden="true">API</i><span>Abelhas</span></li></ul>
   </div>
   <div class="authbox">
-   <!-- Aparência e Alto contraste antes do formulário: no Tab vêm logo depois da barra de atalhos, na ordem em que aparecem (no alto do cartão) -->
-   <button type="button" id="ap_entrada" class="ent-ap" data-aparencia aria-label="Aparência da tela: modo sol, claro ou escuro"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span>Aparência</span></button>
+      <button type="button" id="ap_entrada" class="ent-ap" data-aparencia aria-label="Aparência da tela: modo sol, claro ou escuro"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span>Aparência</span></button>
    <button type="button" class="ent-ap ent-ct" data-contraste aria-pressed="false" aria-label="Alto contraste" title="Alto contraste"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
    <div class="ac-cab"><span class="eyebrow">Área de acesso</span><h2 class="ent-t">Que bom ver você</h2><p class="ent-p" id="authsub">Entre com o e-mail cadastrado.</p></div>
    <div id="authcorpo"></div>
@@ -59,8 +54,7 @@
   <div class="pe-m"><img src="assets/escudo.svg" alt="" width="36" height="40"><div><b>Manejo Sanitário</b><span>Setores de produção animal do IFRN Campus Apodi</span></div></div>
   <div class="pe-i"><span>IFRN Campus Apodi · DIGUAE · FUNCERN</span><span>Recursos próprios do IFRN · Processo <span class="pe-nq">23136.001756.2026-83</span></span></div>
   <p class="pe-l">Dados pessoais tratados conforme a LGPD (Lei nº 13.709/2018), para a gestão do projeto e o pagamento das bolsas. <span class="pe-acs"><button type="button" class="pe-ac" data-acessibilidade>Acessibilidade</button><button type="button" class="pe-ac" data-contraste aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>Alto contraste</button></span></p>
- <!-- marcas oficiais (IFRN, DIGUAE, FUNCERN…): entram aqui só imagens da pasta marcas/, num fundo branco com ~32 px de altura -->
- <div class="pe-marcas" data-marcas role="group" aria-label="Marcas oficiais"></div>
+  <div class="pe-marcas" data-marcas role="group" aria-label="Marcas oficiais"></div>
  </div></footer>
 </section>
 <section id="pub" hidden></section>
@@ -83,30 +77,24 @@
 <button type="button" class="b topo" id="topo" data-topo hidden aria-label="Voltar ao topo da página"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5l0 14"/><path d="M18 11l-6 -6"/><path d="M6 11l6 -6"/></svg><span>Topo</span></button>
 
 </div>
-<!-- o rodapé fica fora do #app (v164): assim passa por baixo do painel lateral na largura toda, e o painel para antes dele -->
 <footer class="pe pe-un" id="rodape" tabindex="-1"><div class="wrap">
  <div class="pe-m"><img src="assets/escudo.svg" alt="" width="36" height="40"><div><b>Manejo Sanitário</b><span>Setores de produção animal do IFRN Campus Apodi</span></div></div>
  <div class="pe-bs"><button type="button" class="b pe-b" data-ajuda><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 16v.01"/><path d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"/></svg>Ajuda desta página</button><button type="button" class="b pe-b" data-relatar><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12z"/><path d="M12 8v3"/><path d="M12 14v.01"/></svg>Relatar problema</button></div>
  <div class="pe-i"><span>IFRN Campus Apodi · DIGUAE · FUNCERN</span><span>Recursos próprios do IFRN · Processo <span class="pe-nq">23136.001756.2026-83</span></span></div>
  <p class="pe-l">Dados pessoais tratados conforme a LGPD (Lei nº 13.709/2018), para a gestão do projeto e o pagamento das bolsas. <span class="pe-acs"><button type="button" class="pe-ac" data-acessibilidade>Acessibilidade</button><button type="button" class="pe-ac" data-contraste aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>Alto contraste</button></span><span class="pe-v" hidden></span></p>
- <!-- marcas oficiais (IFRN, DIGUAE, FUNCERN…): entram aqui só imagens da pasta marcas/, num fundo branco com ~32 px de altura -->
- <div class="pe-marcas" data-marcas role="group" aria-label="Marcas oficiais"></div>
+  <div class="pe-marcas" data-marcas role="group" aria-label="Marcas oficiais"></div>
 </div></footer>
 <div class="carregando" id="carregando" role="status">
- <!-- linha de batimento passando por uma cruz: sanidade animal -->
- <svg class="cg" viewBox="0 0 120 60" width="120" height="60" aria-hidden="true" focusable="false"><path class="cg-cruz" d="M52 14h16v12h12v16H68v12H52V42H40V26h12z" opacity=".18"/><path class="cg-linha" d="M4 34h28l7-14 9 26 8-34 8 30 6-8h46"/></svg>
+  <svg class="cg" viewBox="0 0 120 60" width="120" height="60" aria-hidden="true" focusable="false"><path class="cg-cruz" d="M52 14h16v12h12v16H68v12H52V42H40V26h12z" opacity=".18"/><path class="cg-linha" d="M4 34h28l7-14 9 26 8-34 8 30 6-8h46"/></svg>
  <span id="carregando-txt">Abrindo o sistema…</span>
- <!-- esqueleto da tela enquanto os dados chegam (v134): o desenho da página no lugar do aviso -->
- <div class="esq" aria-hidden="true"><i class="esq-t"></i><i class="esq-s"></i><div class="esq-k"><i></i><i></i><i></i><i></i></div><div class="esq-p"><i></i><i></i></div><i class="esq-g"></i></div>
+  <div class="esq" aria-hidden="true"><i class="esq-t"></i><i class="esq-s"></i><div class="esq-k"><i></i><i></i><i></i><i></i></div><div class="esq-p"><i></i><i></i></div><i class="esq-g"></i></div>
 </div>
 <dialog id="dlg"><form id="frm" novalidate></form></dialog>
 <noscript><p class="carregando">Este sistema precisa de JavaScript ligado no navegador.</p></noscript>
-<!-- SIMULAÇÃO: sem banco, dados fictícios gerados na hora (js/simulacao.js, só esta página baixa). GERADA por ferramentas/montar.js a partir da index.html: não edite aqui. -->
-<script src="js/simulacao.js?v=238"></script>
-<script src="js/abertura.js?v=238"></script>
-<!-- o sistema (montado por ferramentas/montar.js): o comum num arquivo e a tela em módulos (v195: as partes pouco usadas vêm só no uso) -->
-<script src="js/tudo.js?v=238"></script>
-<link rel="modulepreload" href="js/tela/chunk-ORUQBZ5D.js">
-<script type="module" src="js/tela/inicio.js?v=238"></script>
+<script src="js/simulacao.js?v=239"></script>
+<script src="js/abertura.js?v=239"></script>
+<script src="js/tudo.js?v=239"></script>
+<link rel="modulepreload" href="js/tela/chunk-NUJM3QSX.js">
+<script type="module" src="js/tela/inicio.js?v=239"></script>
 </body>
 </html>
