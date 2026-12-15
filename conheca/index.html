@@ -333,8 +333,8 @@ a { color: var(--accent); }
 section.bloco { padding: var(--esp-20) 0; }
 section.bloco.fundo { background: var(--surface); border-block: var(--borda) solid var(--cor-borda); }
 .rotulo { font-size: var(--d-t-md); font-weight: 600; color: var(--muted); }
-.bloco h2, .galeria h2 { font-size: var(--d-t-h2); margin: var(--esp-2-5) 0 var(--esp-4); max-width: 18em; }
-.bloco .sub { color: var(--muted); font-size: var(--d-t-lg); max-width: 40em; }
+.bloco h2, .galeria h2 { font-size: var(--d-t-h2); margin: var(--esp-2-5) 0 var(--esp-4); max-width: none; }
+.bloco .sub { color: var(--muted); font-size: var(--d-t-lg); max-width: none; }
 .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--esp-5); margin-top: var(--esp-10); }
 @media (min-width: 38.8125em) { .grade:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 60em) { .grade { grid-template-columns: repeat(2, 1fr); }
