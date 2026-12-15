@@ -412,37 +412,41 @@ html body .faixa-cta p { margin-inline: auto; max-width: 36em; }
   .faixa-cta p { grid-column: 2; grid-row: 1; margin-top: 0; align-self: end; }
   .faixa-cta .acoes { grid-column: 2; grid-row: 2; margin-top: var(--esp-6); align-self: start; }
 }
-footer { padding: var(--esp-10) 0 var(--esp-24); background: var(--rod-bg); color: var(--rod-2); font-size: var(--d-t-base); text-align: center; }
-footer .wrap { display: grid; gap: var(--esp-5); justify-items: center; }
-footer b { display: block; color: var(--rod-ink); font-size: var(--d-t-xl); margin-bottom: var(--esp-1); }
-footer .fd { max-width: 46ch; font-size: var(--d-t-sm); line-height: 1.5; display: grid; gap: var(--esp-1-5); justify-items: center; padding-top: var(--esp-5); border-top: var(--borda) solid var(--fio-escuro); }
-footer .fd span:first-child { color: var(--rod-ink); font-size: var(--d-t-base); }
+/* rodapé (15/12/2026, Diretor-Geral: "melhore o rodapé no computador, iPad e iPhone, a disposição e a apresentação dos dados"): a marca,
+   os atalhos em dois grupos com título (Acesso, Nesta página) e, embaixo de um fio, as instituições e a LGPD */
+footer { padding: var(--esp-10) 0 var(--esp-24); background: var(--rod-bg); color: var(--rod-2); font-size: var(--d-t-base); }
+footer .wrap { display: grid; gap: var(--esp-8); }
 footer :focus-visible { outline-color: var(--brinco); }
-.f-marca { display: flex; align-items: center; gap: var(--esp-3); justify-content: center; }
+.f-topo { display: grid; gap: var(--esp-8); }
+.f-marca { display: flex; align-items: center; gap: var(--esp-3); }
 .f-marca img { width: 44px; height: 44px; flex: none; }
-.f-marca div { text-align: left; }
-.f-links { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-5); justify-content: center; margin: 0; padding: 0; list-style: none; }
+.f-marca b { display: block; color: var(--rod-ink); font-size: var(--d-t-xl); margin-bottom: var(--esp-1); }
+.f-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-6); }
+.f-tit { margin: 0 0 var(--esp-3); color: var(--brinco); font-size: var(--d-t-sm); font-weight: 600; }
+.f-links { display: grid; gap: var(--esp-2-5); margin: 0; padding: 0; list-style: none; }
 .f-links a { color: var(--rod-ink); text-decoration: underline; text-underline-offset: 3px; }
 @media (hover: hover) { .f-links a:hover { text-decoration-thickness: 2px; } }
-/* computador e notebook (08/12/2026, Diretor-Geral: "centralizado numa tela de notebook não ficou bem distribuído"): marca à esquerda,
-   instituições e LGPD à direita, os atalhos embaixo, ocupando a largura da página como o resto */
-@media (min-width: 48em) {
-  footer { padding: var(--esp-12) 0; text-align: left; }
-  footer .wrap { grid-template-columns: 1fr auto; align-items: center; justify-items: stretch; gap: var(--esp-7) var(--esp-12); }
-  .f-marca { justify-content: flex-start; }
-  footer .fd { justify-items: end; text-align: right; padding-top: 0; border-top: 0; max-width: 42em; }
-  .f-links { grid-column: 1 / -1; justify-content: space-between; padding-top: var(--esp-5); border-top: var(--borda) solid var(--fio-escuro); }
+footer .fd { display: grid; gap: var(--esp-1-5); padding-top: var(--esp-5); border-top: var(--borda) solid var(--fio-escuro); font-size: var(--d-t-sm); line-height: 1.5; }
+footer .fd span:first-child { color: var(--rod-ink); }
+/* do celular deitado em diante: a marca e os atalhos lado a lado; as instituições à esquerda e a LGPD à direita, na mesma linha */
+@media (min-width: 40em) {
+  footer { padding: var(--esp-8) 0; }
+  footer .wrap { gap: var(--esp-5); }
+  .f-topo { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--esp-5) var(--esp-10); }
+  .f-cols { grid-template-columns: auto auto; gap: var(--esp-10); }
+  .f-tit { margin-bottom: var(--esp-2); }
+  .f-links { gap: var(--esp-1-5); }
+  .f-links a { white-space: nowrap; }
+  footer .fd { grid-template-columns: auto minmax(0, 1fr); justify-content: space-between; align-items: baseline; gap: var(--esp-2) var(--esp-8); padding-top: var(--esp-4); }
+  footer .fd span:last-child { text-align: right; text-wrap: balance; }
+}
+@media (min-width: 64em) {
+  footer { padding: var(--esp-14) 0 var(--esp-12); }
+  footer .wrap { gap: var(--esp-8); }
+  .f-cols { gap: var(--esp-16); }
+  .f-links { gap: var(--esp-2-5); }
 }
 
-/* celular deitado (15/12/2026, Diretor-Geral: "no iPhone deitado queria duas colunas"): centralizado numa coluna, o rodapé ficava mais alto
-   que o espaço embaixo do menu fixo e a logo ficava escondida atrás dele; em duas colunas ele cabe inteiro */
-@media (min-width: 40em) and (max-width: 63.99em) {
-  footer { padding: var(--esp-8) 0 var(--esp-10); text-align: left; }
-  footer .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; justify-items: stretch; gap: var(--esp-5) var(--esp-8); }
-  .f-marca { justify-content: flex-start; }
-  footer .fd { justify-items: end; text-align: right; padding-top: 0; border-top: 0; max-width: none; }
-  .f-links { grid-column: 1 / -1; justify-content: space-between; padding-top: var(--esp-4); border-top: var(--borda) solid var(--fio-escuro); }
-}
 /* entrada das seções ao rolar: sobe 28 px e aparece, uma vez */
 .cine .rev { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--atraso, 0s); }
 .cine .rev.vis, .cine .rev:focus-within, .cine .rev:focus-visible { opacity: 1; transform: none; } /* o Tab nunca para num botão ainda invisível */
@@ -687,9 +691,14 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
 
 <footer>
   <div class="wrap">
-    <div class="f-marca"><img src="assets/escudo.svg" alt="" width="44" height="44"><div><b>Manejo Sanitário</b>Produção animal no IFRN Campus Apodi</div></div>
+    <div class="f-topo">
+      <div class="f-marca"><img src="assets/escudo.svg" alt="" width="44" height="44"><div><b>Manejo Sanitário</b>Produção animal no IFRN Campus Apodi</div></div>
+      <nav class="f-cols" aria-label="Atalhos">
+        <div><p class="f-tit" id="f-t1">Acesso</p><ul class="f-links" aria-labelledby="f-t1"><li><a href="https://manejo-sanitario.github.io/sistema/">Entrar no sistema</a></li><li><a href="simulacao.html">Experimentar sem cadastro</a></li></ul></div>
+        <div><p class="f-tit" id="f-t2">Nesta página</p><ul class="f-links" aria-labelledby="f-t2"><li><a href="#campo">O que o sistema faz</a></li><li><a href="#inicio">Voltar ao início</a></li></ul></div>
+      </nav>
+    </div>
     <div class="fd"><span>IFRN Campus Apodi · DIGUAE · FUNCERN</span><span>Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</span></div>
-    <ul class="f-links" aria-label="Atalhos"><li><a href="https://manejo-sanitario.github.io/sistema/">Entrar no sistema</a></li><li><a href="simulacao.html">Experimentar sem cadastro</a></li><li><a href="#campo">O que o sistema faz</a></li><li><a href="#inicio">Voltar ao início</a></li></ul>
   </div>
 </footer>
 
