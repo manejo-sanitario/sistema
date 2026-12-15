@@ -434,6 +434,15 @@ footer :focus-visible { outline-color: var(--brinco); }
   .f-links { grid-column: 1 / -1; justify-content: space-between; padding-top: var(--esp-5); border-top: var(--borda) solid var(--fio-escuro); }
 }
 
+/* celular deitado (15/12/2026, Diretor-Geral: "no iPhone deitado queria duas colunas"): centralizado numa coluna, o rodapé ficava mais alto
+   que o espaço embaixo do menu fixo e a logo ficava escondida atrás dele; em duas colunas ele cabe inteiro */
+@media (min-width: 40em) and (max-width: 63.99em) {
+  footer { padding: var(--esp-8) 0 var(--esp-10); text-align: left; }
+  footer .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; justify-items: stretch; gap: var(--esp-5) var(--esp-8); }
+  .f-marca { justify-content: flex-start; }
+  footer .fd { justify-items: end; text-align: right; padding-top: 0; border-top: 0; max-width: none; }
+  .f-links { grid-column: 1 / -1; justify-content: space-between; padding-top: var(--esp-4); border-top: var(--borda) solid var(--fio-escuro); }
+}
 /* entrada das seções ao rolar: sobe 28 px e aparece, uma vez */
 .cine .rev { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--atraso, 0s); }
 .cine .rev.vis, .cine .rev:focus-within, .cine .rev:focus-visible { opacity: 1; transform: none; } /* o Tab nunca para num botão ainda invisível */
