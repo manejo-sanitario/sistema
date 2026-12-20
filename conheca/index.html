@@ -740,9 +740,24 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
   window.addEventListener('scroll', function () { if (!espera) { espera = true; requestAnimationFrame(aoRolar); } }, { passive: true });
   aoRolar();
 
-  /* "#inicio" não fica no endereço: o logo e "Voltar ao início" levam ao começo e o endereço continua limpo (12/12/2026) */
-  function semInicio() { if (location.hash === '#inicio' && history.replaceState) history.replaceState(null, '', location.pathname + location.search); }
-  semInicio();
+  /* Nenhuma seção fica no endereço (20/12/2026, Diretor-Geral: "quando abre a página de divulgação, abre apresentando a seção No dia a dia"):
+     o link "Ver o que o sistema faz" punha "#campo" no endereço e, ao abrir de novo, recarregar ou voltar, a página começava lá. Agora os links
+     internos rolam até a seção sem mudar o endereço, a página sempre abre no começo (sem a rolagem guardada pelo navegador) e um endereço antigo
+     com "#…" é limpo. "Pular para o conteúdo" continua como link comum (é o atalho de acessibilidade). */
+  function semInicio() { if (location.hash && history.replaceState) history.replaceState(null, '', location.pathname + location.search); }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) { semInicio(); window.scrollTo(0, 0); window.addEventListener('load', function () { window.scrollTo(0, 0); }); }
+  window.addEventListener('pageshow', function (e) { if (e.persisted) window.scrollTo(0, 0); });
+  [].forEach.call(document.querySelectorAll('a[href^="#"]:not([href="#inicio"]):not(.pular)'), function (a) {
+    a.addEventListener('click', function (e) {
+      var alvo = document.querySelector(a.getAttribute('href'));
+      if (!alvo) return;
+      e.preventDefault();
+      alvo.scrollIntoView({ behavior: cine ? 'smooth' : 'auto', block: 'start' });
+      alvo.setAttribute('tabindex', '-1'); alvo.focus({ preventScroll: true });
+      semInicio();
+    });
+  });
   [].forEach.call(document.querySelectorAll('a[href="#inicio"]'), function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
