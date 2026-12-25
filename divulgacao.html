@@ -32,10 +32,10 @@
   --accent-ink: #FFFFFF;
   --soft: #E8E8E3;
   --foco: #245F99;
-  --brinco: #161616;
+  --brinco: #F2C230;
   --cor-borda: #161616;
-  --rod-bg: #F2C230;
-  --rod-ink: #161616;
+  --rod-bg: #161616;
+  --rod-ink: #FFFFFF;
   --rod-2: #D3D3CD;
   --grafite: #161616;
   --branco: #FFFFFF;
@@ -63,6 +63,12 @@
   --hud-rodape: #9A9A93;
   --vivo: #7FD08A;
   --ativo: #1C7538;
+  --cab-bg: #F2C230;
+  --cab-ink: #161616;
+  --cab-2: #3D3000;
+  --cab-marca: #161616;
+  --cab-btn-bg: #161616;
+  --cab-btn-ink: #FFFFFF;
   --esp-px: 1px;
   --esp-0-5: 2px;
   --esp-1: 4px;
@@ -135,8 +141,8 @@
     --foco: #F2C230;
     --brinco: #F2C230;
     --cor-borda: #5A5A55;
-    --rod-bg: #1A1A19;
-    --rod-ink: #F0F0EC;
+    --rod-bg: #161616;
+    --rod-ink: #FFFFFF;
     --rod-2: #B5B5AE;
     --grafite: #161616;
     --branco: #FFFFFF;
@@ -164,6 +170,12 @@
     --hud-rodape: #9A9A93;
     --vivo: #7FD08A;
     --ativo: #7FD08A;
+    --cab-bg: #161616;
+    --cab-ink: #FFFFFF;
+    --cab-2: #C9C9C3;
+    --cab-marca: #F2C230;
+    --cab-btn-bg: #F2C230;
+    --cab-btn-ink: #161616;
     color-scheme: dark;
   }
 }
@@ -179,8 +191,8 @@
   --foco: #F2C230;
   --brinco: #F2C230;
   --cor-borda: #5A5A55;
-  --rod-bg: #1A1A19;
-  --rod-ink: #F0F0EC;
+  --rod-bg: #161616;
+  --rod-ink: #FFFFFF;
   --rod-2: #B5B5AE;
   --grafite: #161616;
   --branco: #FFFFFF;
@@ -208,6 +220,12 @@
   --hud-rodape: #9A9A93;
   --vivo: #7FD08A;
   --ativo: #7FD08A;
+  --cab-bg: #161616;
+  --cab-ink: #FFFFFF;
+  --cab-2: #C9C9C3;
+  --cab-marca: #F2C230;
+  --cab-btn-bg: #F2C230;
+  --cab-btn-ink: #161616;
   color-scheme: dark;
 }
 /* @tokens fim */
@@ -222,24 +240,24 @@ a { color: var(--accent); }
 .pular { position: absolute; left: 8px; top: 0; transform: translateY(-120%); z-index: 100; background: var(--brinco); color: var(--grafite); padding: var(--esp-2-5) var(--esp-4); }
 .pular:focus { transform: none; top: 8px; }
 
-/* menu fixo no alto: faixa grafite, como o cabeçalho do sistema */
-.topo { position: sticky; top: 0; z-index: 50; background: var(--grafite); color: var(--branco); border-bottom: var(--borda) solid var(--grafite); }
-.topo.rolou { border-bottom-color: var(--brinco); }
+/* menu fixo no alto: como o cabeçalho do sistema (v254: o amarelo do brinco no modo claro, grafite no escuro) */
+.topo { position: sticky; top: 0; z-index: 50; background: var(--cab-bg); color: var(--cab-ink); border-bottom: var(--borda) solid var(--cab-bg); }
+.topo.rolou { border-bottom-color: var(--cab-marca); }
 .topo .wrap { display: flex; align-items: center; gap: var(--esp-4); min-height: 64px; }
-.topo :focus-visible { outline-color: var(--brinco); }
-.marca { display: flex; align-items: center; gap: var(--esp-2-5); font-weight: 700; color: var(--branco); text-decoration: none; margin-right: auto; }
+.topo :focus-visible { outline-color: var(--cab-marca); }
+.marca { display: flex; align-items: center; gap: var(--esp-2-5); font-weight: 700; color: var(--cab-ink); text-decoration: none; margin-right: auto; }
 .marca img { width: 36px; height: 36px; display: block; }
 .marca span { display: flex; flex-direction: column; line-height: 1.2; }
-.marca small { font-size: var(--d-t-xs); font-weight: 400; color: var(--foto-texto-3); }
+.marca small { font-size: var(--d-t-xs); font-weight: 400; color: var(--cab-2); }
 @media (max-width: 62.5em) { .marca small { display: none; } }
 .menu { display: flex; align-items: center; gap: var(--esp-1); }
-.menu a, .menu button.dd-b { font: inherit; font-size: var(--d-t-base); color: var(--branco); background: none; border: 0; padding: var(--esp-2-5) var(--esp-3); text-decoration: none; cursor: pointer; position: relative; }
-.menu a::after, .menu button.dd-b::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; background: var(--brinco); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
-.menu a.btn { background: var(--brinco); color: var(--grafite); border-color: var(--brinco); margin-left: var(--esp-2); white-space: nowrap; }
+.menu a, .menu button.dd-b { font: inherit; font-size: var(--d-t-base); color: var(--cab-ink); background: none; border: 0; padding: var(--esp-2-5) var(--esp-3); text-decoration: none; cursor: pointer; position: relative; }
+.menu a::after, .menu button.dd-b::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; background: var(--cab-marca); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+.menu a.btn { background: var(--cab-btn-bg); color: var(--cab-btn-ink); border-color: var(--cab-btn-bg); margin-left: var(--esp-2); white-space: nowrap; }
 .menu a.btn::after { display: none; }
 .menu button.dd-b { white-space: nowrap; }
 .menu a.ativo::after { transform: scaleX(1); }
-@media (hover: hover) { .menu a:hover::after, .menu button.dd-b:hover::after { transform: scaleX(1); } .menu a.btn:hover { background: transparent; color: var(--brinco); } }
+@media (hover: hover) { .menu a:hover::after, .menu button.dd-b:hover::after { transform: scaleX(1); } .menu a.btn:hover { background: transparent; color: var(--cab-btn-bg); } }
 .menu a.ativo { font-weight: 600; }
 .dd { position: relative; }
 .dd-l { position: absolute; top: calc(100% + 4px); right: 0; min-width: 240px; background: var(--surface); border: var(--borda) solid var(--cor-borda); padding: var(--esp-1-5); opacity: 0; transform: translateY(-6px); pointer-events: none; visibility: hidden; transition: opacity .15s, transform .15s, visibility .15s; }
@@ -414,12 +432,12 @@ html body .faixa-cta p { margin-inline: auto; max-width: 36em; }
 }
 /* rodapé (15/12/2026, Diretor-Geral: "melhore o rodapé no computador, iPad e iPhone, a disposição e a apresentação dos dados"): a marca,
    os atalhos em dois grupos com título (Acesso, Nesta página) e, embaixo de um fio, as instituições e a LGPD */
-footer { padding: var(--esp-10) 0 var(--esp-24); background: var(--rod-bg); color: var(--rod-2); font-size: var(--d-t-base); }
+footer { padding: var(--esp-10) 0; background: var(--rod-bg); color: var(--rod-2); font-size: var(--d-t-base); }
 footer .wrap { display: grid; gap: var(--esp-8); }
 footer :focus-visible { outline-color: var(--brinco); }
 .f-topo { display: grid; gap: var(--esp-8); }
 .f-marca { display: flex; align-items: center; gap: var(--esp-3); }
-.f-marca img { width: 44px; height: 44px; flex: none; }
+.f-marca img { width: 39px; height: 44px; flex: none; }
 .f-marca b { display: block; color: var(--rod-ink); font-size: var(--d-t-xl); margin-bottom: var(--esp-1); }
 .f-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-6); }
 .f-tit { margin: 0 0 var(--esp-3); color: var(--brinco); font-size: var(--d-t-sm); font-weight: 600; }
@@ -434,17 +452,14 @@ footer .fd span:first-child { color: var(--rod-ink); }
   footer .wrap { gap: var(--esp-5); }
   .f-topo { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--esp-5) var(--esp-10); }
   .f-cols { grid-template-columns: auto auto; gap: var(--esp-10); }
-  .f-tit { margin-bottom: var(--esp-2); }
-  .f-links { gap: var(--esp-1-5); }
   .f-links a { white-space: nowrap; }
   footer .fd { grid-template-columns: auto minmax(0, 1fr); justify-content: space-between; align-items: baseline; gap: var(--esp-2) var(--esp-8); padding-top: var(--esp-4); }
   footer .fd span:last-child { text-align: right; text-wrap: balance; }
 }
 @media (min-width: 64em) {
-  footer { padding: var(--esp-14) 0 var(--esp-12); }
+  footer { padding: var(--esp-12) 0; }
   footer .wrap { gap: var(--esp-8); }
   .f-cols { gap: var(--esp-16); }
-  .f-links { gap: var(--esp-2-5); }
 }
 
 /* entrada das seções ao rolar: sobe 28 px e aparece, uma vez */
@@ -692,7 +707,7 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
 <footer>
   <div class="wrap">
     <div class="f-topo">
-      <div class="f-marca"><img src="assets/escudo.svg" alt="" width="44" height="44"><div><b>Manejo Sanitário</b>Produção animal no IFRN Campus Apodi</div></div>
+      <div class="f-marca"><img src="assets/escudo.svg" alt="" width="39" height="44"><div><b>Manejo Sanitário</b>Produção animal no IFRN Campus Apodi</div></div>
       <nav class="f-cols" aria-label="Atalhos">
         <div><p class="f-tit" id="f-t1">Acesso</p><ul class="f-links" aria-labelledby="f-t1"><li><a href="https://manejo-sanitario.github.io/sistema/">Entrar no sistema</a></li><li><a href="simulacao.html">Experimentar sem cadastro</a></li></ul></div>
         <div><p class="f-tit" id="f-t2">Nesta página</p><ul class="f-links" aria-labelledby="f-t2"><li><a href="#campo">O que o sistema faz</a></li><li><a href="#inicio">Voltar ao início</a></li></ul></div>
