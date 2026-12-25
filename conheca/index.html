@@ -367,6 +367,11 @@ section.bloco.fundo { background: var(--surface); border-block: var(--borda) sol
    cartão que inclina pouco e botão que acompanha o mouse; no toque, no teclado, com "reduzir movimento" ou economia de dados, nada disso liga */
 .cursor { position: fixed; left: 0; top: 0; z-index: 200; width: var(--esp-9); height: var(--esp-9); margin: calc(var(--esp-4) * -1 - var(--esp-0-5)) 0 0 calc(var(--esp-4) * -1 - var(--esp-0-5)); border: var(--borda) solid var(--brinco); border-radius: var(--raio-circulo); pointer-events: none; opacity: 0; transition: opacity .2s, width .2s, height .2s, margin .2s, background-color .2s; }
 .cursor.on { opacity: .8; }
+/* sobre o amarelo (cabeçalho no modo claro, botão cheio) o anel amarelo sumia: ali ele fica na cor de contraste (25/12/2026) */
+.cursor.no-cab { border-color: var(--cab-marca); opacity: 1; }
+.cursor.no-cab.no-link { background-color: color-mix(in srgb, var(--cab-marca) 20%, transparent); }
+.cursor.no-amarelo { border-color: var(--grafite); opacity: 1; }
+.cursor.no-amarelo.no-link { background-color: color-mix(in srgb, var(--grafite) 20%, transparent); }
 .cursor.no-link { width: var(--esp-14); height: var(--esp-14); margin: calc(var(--esp-7) * -1) 0 0 calc(var(--esp-7) * -1); background-color: color-mix(in srgb, var(--brinco) 28%, transparent); }
 @media (hover: none), (pointer: coarse) { .cursor { display: none; } }
 .enfeite .cartao { background-image: radial-gradient(circle at var(--x, -999px) var(--y, -999px), color-mix(in srgb, var(--brinco) 24%, transparent) 0, transparent 170px); transition: transform .18s ease-out, border-color .18s; }
@@ -853,6 +858,7 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
     });
     var cur = document.createElement('div'), mx = 0, my = 0, ax = 0, ay = 0, rodando = false;
     cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true'); document.body.appendChild(cur);
+    var amarelo = getComputedStyle(cur).borderTopColor; /* a cor do anel sem nenhuma marca: o amarelo do brinco */
     var seguir = function () {
       ax += (mx - ax) * 0.2; ay += (my - ay) * 0.2;
       cur.style.transform = 'translate(' + ax.toFixed(1) + 'px,' + ay.toFixed(1) + 'px)';
@@ -862,6 +868,9 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
       if (e.pointerType !== 'mouse') { cur.classList.remove('on'); return; }
       mx = e.clientX; my = e.clientY; cur.classList.add('on');
       cur.classList.toggle('no-link', !!(e.target.closest && e.target.closest('a, button')));
+      var alvo = e.target.closest ? e.target : null, noCab = !!(alvo && alvo.closest('.topo')), bt = alvo && alvo.closest('a, button');
+      cur.classList.toggle('no-cab', noCab);
+      cur.classList.toggle('no-amarelo', !noCab && !!bt && getComputedStyle(bt).backgroundColor === amarelo);
       if (!rodando) { rodando = true; requestAnimationFrame(seguir); }
     }, { passive: true });
     document.addEventListener('pointerleave', function () { cur.classList.remove('on'); });
