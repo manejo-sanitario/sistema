@@ -63,12 +63,12 @@
   --hud-rodape: #9A9A93;
   --vivo: #7FD08A;
   --ativo: #1C7538;
-  --cab-bg: #F2C230;
-  --cab-ink: #161616;
-  --cab-2: #3D3000;
-  --cab-marca: #161616;
-  --cab-btn-bg: #161616;
-  --cab-btn-ink: #FFFFFF;
+  --cab-bg: #161616;
+  --cab-ink: #FFFFFF;
+  --cab-2: #C9C9C3;
+  --cab-marca: #F2C230;
+  --cab-btn-bg: #F2C230;
+  --cab-btn-ink: #161616;
   --esp-px: 1px;
   --esp-0-5: 2px;
   --esp-1: 4px;
@@ -241,8 +241,7 @@ a { color: var(--accent); }
 .pular:focus { transform: none; top: 8px; }
 
 /* menu fixo no alto: como o cabeçalho do sistema (v254: o amarelo do brinco no modo claro, grafite no escuro) */
-.topo { position: sticky; top: 0; z-index: 50; background: var(--cab-bg); color: var(--cab-ink); border-bottom: var(--borda) solid var(--cab-bg); }
-.topo.rolou { border-bottom-color: var(--cab-marca); }
+.topo { position: sticky; top: 0; z-index: 50; background: var(--cab-bg); color: var(--cab-ink); border-bottom: var(--borda-forte) solid var(--cab-marca); }
 .topo .wrap { display: flex; align-items: center; gap: var(--esp-4); min-height: 64px; }
 .topo :focus-visible { outline-color: var(--cab-marca); }
 .marca { display: flex; align-items: center; gap: var(--esp-2-5); font-weight: 700; color: var(--cab-ink); text-decoration: none; margin-right: auto; }
@@ -324,6 +323,7 @@ a { color: var(--accent); }
 .hero :focus-visible { outline-color: var(--brinco); }
 @media (hover: hover) { .hero .btn:hover { background: transparent; color: var(--brinco); } .hero .btn.vazado:hover { background: var(--branco); color: var(--grafite); } }
 .hero-leg { position: absolute; right: 16px; bottom: 12px; font-size: var(--d-t-xs); color: var(--foto-texto-2); text-shadow: 0 1px 2px var(--sombra-texto); }
+@media (max-width: 60em), (max-height: 34em) { .hero-leg { display: none; } }
 @media (max-width: 38.75em) {
   .hero { min-height: max(520px, calc(100svh - 64px)); }
   .hero::before { background: linear-gradient(0deg, var(--veu-90) 0%, var(--veu-60) 55%, var(--veu-20) 100%); }
