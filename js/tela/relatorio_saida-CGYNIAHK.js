@@ -1,0 +1,1 @@
+import{carregarPdf as r,enviarArq as o,imprimirRel as t,nomeArq as e,pdfRelatorio as i,pdfTxt as p,textoRel as m,wordRelatorio as a}from"./chunk-IG45BCS4.js";import{appIOS as f,txtQ as d}from"./chunk-G4V7R45J.js";export{f as appIOS,r as carregarPdf,o as enviarArq,t as imprimirRel,e as nomeArq,i as pdfRelatorio,p as pdfTxt,m as textoRel,d as txtQ,a as wordRelatorio};
