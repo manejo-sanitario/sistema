@@ -496,7 +496,6 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
 .hud::before { left: calc(var(--esp-2) * -1); border-right: 0; border-top: 0; }
 .hud::after { right: calc(var(--esp-2) * -1); border-left: 0; border-top: 0; }
 .hud .hud-t { display: flex; justify-content: space-between; gap: var(--esp-3); margin: 0; padding: var(--esp-3) var(--esp-4); border-bottom: var(--borda-fina) solid var(--hud-fio); text-transform: uppercase; letter-spacing: .14em; font-size: var(--d-t-2xs); color: var(--hud-mudo); }
-.hud .hud-t b { color: var(--vivo); font-weight: 500; white-space: nowrap; }
 .hud dl { margin: 0; padding: var(--esp-1-5) var(--esp-4) var(--esp-2-5); }
 .hud dl div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--esp-3); padding: var(--esp-2-5) 0; border-bottom: var(--borda-fina) dashed var(--hud-fio); }
 .hud dl div:last-child { border-bottom: 0; }
@@ -517,8 +516,6 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
 .rotulo::before { content: ""; flex: 0 0 auto; width: 10px; height: 10px; background: var(--brinco); box-shadow: inset 0 0 0 var(--borda) var(--ink); }
 .galeria .rotulo { color: var(--foto-texto-1); }
 .cartao { position: relative; border-top-color: var(--brinco); }
-.cartao::after { content: "● ATIVO"; position: absolute; top: var(--esp-3); right: var(--esp-3-5); font-family: var(--mono); font-size: var(--d-t-2xs); letter-spacing: .14em; color: var(--ativo); }
-.cartao h3 { padding-right: var(--esp-16); }
 .tela { position: relative; }
 .tela::before, .tela::after { content: ""; position: absolute; top: calc(var(--esp-2-5) * -1); width: 18px; height: 18px; border: var(--borda) solid var(--ink); pointer-events: none; z-index: 1; }
 .tela::before { left: calc(var(--esp-2-5) * -1); border-right: 0; border-bottom: 0; }
@@ -582,7 +579,7 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
         </div>
       </div>
       <aside class="hud" aria-label="Exemplo de leitura de um setor, com dados fictícios">
-        <p class="hud-t"><span>Setor · Caprinocultura</span><b>● ao vivo</b></p>
+        <p class="hud-t"><span>Setor · Caprinocultura</span></p>
         <dl>
           <div><dt>Animais ativos</dt><dd>47</dd></div>
           <div><dt>FAMACHA 1–2</dt><dd class="ok">89%</dd></div>
