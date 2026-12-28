@@ -131,7 +131,7 @@
   --d-t-h3: clamp(1.5rem, 4.5vw, 2.25rem);
   --d-t-h2: clamp(1.875rem, 4.4vw, 3rem);
   --d-t-cta: clamp(2rem, 5.4vw, 3.5rem);
-  --d-t-num: clamp(2.75rem, 6vw, 4rem);
+  --d-t-num: clamp(4.5rem, 7vw, 5.5rem);
   --d-t-hero: clamp(2.5rem, 7vw, 5.25rem);
   --largura-pagina: 1180px;
   --largura-foto: 560px;
@@ -350,7 +350,7 @@ a { color: var(--accent); }
 .numeros b { display: block; font-size: var(--d-t-num); line-height: 1; font-variant-numeric: tabular-nums; }
 .numeros span { display: block; margin-top: var(--esp-2); font-size: var(--d-t-md); line-height: 1.35; color: var(--muted); max-width: 16em; }
 /* celular (12/12/2026, Diretor-Geral com print do iPhone: "não tá legal"): número à esquerda e o texto ao lado, em vez de um embaixo do outro */
-@media (max-width: 38.75em) {
+@media (max-width: 45em) {
   .numeros ul { grid-template-columns: 1fr; }
   .numeros li, .numeros li + li { display: grid; grid-template-columns: 2.4rem 1fr; column-gap: var(--esp-4); align-items: center; padding: var(--esp-4) 0; border-left: 0; }
   .numeros li + li { border-top: var(--borda) solid var(--line); }
@@ -516,12 +516,20 @@ main { background-color: var(--bg); background-image: linear-gradient(var(--grad
 .hud-barra i { display: block; width: 89%; height: 100%; background: var(--vivo); }
 .hud .hud-r { margin: 0; padding: var(--esp-2) var(--esp-4); border-top: var(--borda-fina) solid var(--hud-fio); text-transform: uppercase; letter-spacing: .1em; font-size: var(--d-t-2xs); color: var(--hud-rodape); }
 @media (max-width: 60em) { .hud { display: none; } .leg-cod { display: none; } }
+/* sem o painel de leitura ao lado (tablet em pé), os dois botões da abertura ficam no meio da tela (28/12/2026, Diretor-Geral: "centralize") */
+@media (min-width: 38.8125em) and (max-width: 60em) { .hero-txt { flex: 1; max-width: none; } .hero h1 { max-width: 40rem; } html body .hero .acoes { justify-content: center; } }
 .numeros { background: var(--grafite); color: var(--hud-texto); border-bottom: var(--borda-forte) solid var(--brinco); }
 .numeros b { font-family: var(--mono); font-weight: 500; color: var(--brinco); }
 .numeros span { color: var(--foto-texto-3); }
 .numeros li + li { border-left-color: var(--fio-escuro); }
 .numeros li { background-image: repeating-linear-gradient(90deg, var(--fio-escuro) 0 1px, transparent 1px 10px); background-size: 100% 8px; background-repeat: no-repeat; background-position: 0 100%; }
-@media (max-width: 40em) { .numeros li + li { border-top-color: var(--fio-escuro); } }
+@media (max-width: 45em) { .numeros li + li { border-top-color: var(--fio-escuro); } }
+/* texto ao lado do número, que cresce (28/12/2026, Diretor-Geral: "texto ao lado do número, que realce o número") */
+@media (min-width: 45.0625em) {
+  .numeros li { display: flex; align-items: center; gap: var(--esp-4); }
+  .numeros b { flex: none; }
+  .numeros span { margin-top: 0; }
+}
 .rotulo { display: flex; align-items: center; gap: var(--esp-2-5); color: var(--ink); }
 .rotulo::before { content: ""; flex: 0 0 auto; width: 10px; height: 10px; background: var(--brinco); box-shadow: inset 0 0 0 var(--borda) var(--ink); }
 .galeria .rotulo { color: var(--foto-texto-1); }
