@@ -1,4 +1,4 @@
-import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as so,dt as h,gravarRegistro as ka,hoje as R,iso as E,link as Ia,mesExtenso as W,render as ra,secoesDaDirecao as to,tabela as wa,toast as F}from"./chunk-OOOUA3YO.js";var fa=window.SQC=window.SQC||{},{html:c,cru:x}=fa.html,la=fa.dados,q=fa.regras,v=fa.estado,U=o=>N(o).replace("R$ ","R$\xA0"),aa=(o,a,e)=>`${o.toLocaleString("pt-BR")} ${o===1?a:e}`,Ta={acao:["A\xE7\xE3o","bandeira"],divulgacao:["Divulga\xE7\xE3o","olho"],parceria:["Parceria","gente"]},no={gconquistas:"Ver as conquistas",gacoes:"Ir para A\xE7\xF5es",gnumeros:"Ir para N\xFAmeros do m\xEAs"},oa=o=>q.rsCurto(o),I=(o,a,e,t,n,s)=>{const p=2*Math.PI*18,g=Math.max(0,Math.min(100,Math.round(o||0))),m=c`<span class="dx-kpi-topo"
+import{$ as F,IC_EIXO as Fa,IC_LIXO as eo,IC_SX as j,brl as G,by as za,demo as so,dt as h,gravarRegistro as ka,hoje as R,iso as E,link as Ia,mesExtenso as W,render as da,secoesDaDirecao as to,tabela as wa,toast as z}from"./chunk-PXWEX3CU.js";var fa=window.SQC=window.SQC||{},{html:c,cru:x}=fa.html,ca=fa.dados,q=fa.regras,v=fa.estado,U=o=>G(o).replace("R$ ","R$\xA0"),aa=(o,a,e)=>`${o.toLocaleString("pt-BR")} ${o===1?a:e}`,Ta={acao:["A\xE7\xE3o","bandeira"],divulgacao:["Divulga\xE7\xE3o","olho"],parceria:["Parceria","gente"]},no={gconquistas:"Ver as conquistas",gacoes:"Ir para A\xE7\xF5es",gnumeros:"Ir para N\xFAmeros do m\xEAs"},ea=o=>q.rsCurto(o),I=(o,a,e,t,n,s)=>{const p=2*Math.PI*18,g=Math.max(0,Math.min(100,Math.round(o||0))),m=c`<span class="dx-kpi-topo"
       ><span class="dx-anel" aria-hidden="true"
         ><svg viewBox="0 0 44 44" width="52" height="52" focusable="false">
           <circle cx="22" cy="22" r="18" class="tr" />
@@ -29,7 +29,7 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
     >
       ${e.map(n=>c`<span class="${n<t?"passou":n===t?"agora":""}" title="${n}"></span>`)}
     </div>
-  </div>`}function ro(o,a){const e=q.direcao(v.eu),t=E(R()),n=[];e&&o.esperando>0&&n.push(["pend","Aprovar",`${aa(o.esperando,"lan\xE7amento espera","lan\xE7amentos esperam")} a sua aprova\xE7\xE3o`,"S\xF3 entra no painel o que a Dire\xE7\xE3o-Geral aprova.","","gaprovar"]);const s=e?0:(v.db.acoes_gestao||[]).concat(v.db.numeros_gestao||[]).filter(m=>m.aprovacao==="Enviado"&&m.criado_por===v.eu.id).length;s&&n.push(["pend","Aprova\xE7\xE3o",`${aa(s,"lan\xE7amento seu","lan\xE7amentos seus")} esperando aprova\xE7\xE3o da Dire\xE7\xE3o-Geral`,"Entra no painel assim que for aprovado.","","gacoes","ver"]),[["acoes_gestao","gacoes",m=>m.titulo],["numeros_gestao","gnumeros",m=>`${m.indicador} \xB7 ${W(m.mes)}`]].forEach(([m,r,b])=>(v.db[m]||[]).filter(l=>l.aprovacao==="Devolvido"&&(e||l.criado_por===v.eu.id)).forEach(l=>n.push(["pend","Devolvido",b(l),l.motivo||"Corrija e envie de novo.","",r]))),(v.db.acoes_gestao||[]).filter(m=>m.aprovacao==="Aprovado"&&m.situacao!=="Feito"&&m.fim&&m.fim<t).sort((m,r)=>m.fim<r.fim?-1:1).forEach(m=>n.push(["bad","Prazo vencido",m.titulo,`${q.eixosDe(m).join(", ")}${m.setor?" \xB7 "+m.setor:""}`,m.fim,"gacoes"]));const p=(()=>{const m=new Date(t+"T12:00");return m.setDate(1),m.setMonth(m.getMonth()-1),E(m).slice(0,8)+"01"})();p>=la.GESTAO.CICLO.ini.slice(0,8)+"01"&&!(v.db.numeros_gestao||[]).some(m=>m.mes===p&&q.tipoIndicador(m.indicador)==="custo")&&n.push(["pend","N\xFAmeros do m\xEAs",`Nenhum custo lan\xE7ado em ${W(p)}`,"Energia, \xE1gua e contratos do m\xEAs passado: a fatura chega no come\xE7o do m\xEAs.","","gnumeros"]),a&&a.semConsumo&&n.push(["pend","Carbono",`Nenhum consumo lan\xE7ado nos 12 meses at\xE9 ${W(p)}`,"O balan\xE7o de carbono usa s\xF3 os meses j\xE1 fechados (o m\xEAs corrente entra quando fechar). Sem os kWh e os litros de combust\xEDvel, conta s\xF3 o rebanho.","","gnumeros"]);const g=m=>{const r=Math.round((new Date(m+"T12:00")-new Date(t+"T12:00"))/864e5);return r<0?`venceu h\xE1 ${aa(-r,"dia","dias")}`:r===0?"hoje":`em ${aa(r,"dia","dias")}`};return c`<section class="at panel ${n.some(m=>m[0]==="bad")?"crit":n.length?"pend":""}" aria-label="O que pede atenção">
+  </div>`}function ro(o,a){const e=q.direcao(v.eu),t=E(R()),n=[];e&&o.esperando>0&&n.push(["pend","Aprovar",`${aa(o.esperando,"lan\xE7amento espera","lan\xE7amentos esperam")} a sua aprova\xE7\xE3o`,"S\xF3 entra no painel o que a Dire\xE7\xE3o-Geral aprova.","","gaprovar"]);const s=e?0:(v.db.acoes_gestao||[]).concat(v.db.numeros_gestao||[]).filter(m=>m.aprovacao==="Enviado"&&m.criado_por===v.eu.id).length;s&&n.push(["pend","Aprova\xE7\xE3o",`${aa(s,"lan\xE7amento seu","lan\xE7amentos seus")} esperando aprova\xE7\xE3o da Dire\xE7\xE3o-Geral`,"Entra no painel assim que for aprovado.","","gacoes","ver"]),[["acoes_gestao","gacoes",m=>m.titulo],["numeros_gestao","gnumeros",m=>`${m.indicador} \xB7 ${W(m.mes)}`]].forEach(([m,r,b])=>(v.db[m]||[]).filter(l=>l.aprovacao==="Devolvido"&&(e||l.criado_por===v.eu.id)).forEach(l=>n.push(["pend","Devolvido",b(l),l.motivo||"Corrija e envie de novo.","",r]))),(v.db.acoes_gestao||[]).filter(m=>m.aprovacao==="Aprovado"&&m.situacao!=="Feito"&&m.fim&&m.fim<t).sort((m,r)=>m.fim<r.fim?-1:1).forEach(m=>n.push(["bad","Prazo vencido",m.titulo,`${q.eixosDe(m).join(", ")}${m.setor?" \xB7 "+m.setor:""}`,m.fim,"gacoes"]));const p=(()=>{const m=new Date(t+"T12:00");return m.setDate(1),m.setMonth(m.getMonth()-1),E(m).slice(0,8)+"01"})();p>=ca.GESTAO.CICLO.ini.slice(0,8)+"01"&&!(v.db.numeros_gestao||[]).some(m=>m.mes===p&&q.tipoIndicador(m.indicador)==="custo")&&n.push(["pend","N\xFAmeros do m\xEAs",`Nenhum custo lan\xE7ado em ${W(p)}`,"Energia, \xE1gua e contratos do m\xEAs passado: a fatura chega no come\xE7o do m\xEAs.","","gnumeros"]),a&&a.semConsumo&&n.push(["pend","Carbono",`Nenhum consumo lan\xE7ado nos 12 meses at\xE9 ${W(p)}`,"O balan\xE7o de carbono usa s\xF3 os meses j\xE1 fechados (o m\xEAs corrente entra quando fechar). Sem os kWh e os litros de combust\xEDvel, conta s\xF3 o rebanho.","","gnumeros"]);const g=m=>{const r=Math.round((new Date(m+"T12:00")-new Date(t+"T12:00"))/864e5);return r<0?`venceu h\xE1 ${aa(-r,"dia","dias")}`:r===0?"hoje":`em ${aa(r,"dia","dias")}`};return c`<section class="at panel ${n.some(m=>m[0]==="bad")?"crit":n.length?"pend":""}" aria-label="O que pede atenção">
     <div class="at-cab">
       <h2 class="sx c-terra">${x(j.atencao)}O que pede atenção</h2>
       <span class="chip">${n.length?aa(n.length,"aviso","avisos"):"nada pendente"}</span>
@@ -116,10 +116,10 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
               </li>`)}
         </ul>
         <p class="small">
-          Desde ${h(la.GESTAO.CICLO.ini)}, como a Fazenda-escola e o projeto de manejo registraram: os mesmos números das abas Produção,
+          Desde ${h(ca.GESTAO.CICLO.ini)}, como a Fazenda-escola e o projeto de manejo registraram: os mesmos números das abas Produção,
           Viveiro e do projeto, no mesmo período. Não é preciso lançar de novo.
-        </p>`:c`<p class="small">Ainda não há produção nem manejo registrados no sistema.</p>`}function go(){const o=q.resumoGestao(v.db,E(R())),a=v.gNumCampus;a===void 0&&sa();const e=a?q.balancoCarbono(a,v.db.numeros_gestao||[],E(R())):null,t=o.feito+o.andamento+o.planejado,n=t?100*o.feito/t:0,s=o.eixos.filter(l=>l.feito+l.andamento+l.planejado>0).length,p=a&&a.mudas||{},g=t?["",`${o.feito} de ${t} lan\xE7adas`]:["","Nada aprovado ainda"],m=l=>{const u=l.feito+l.andamento+l.planejado,f=_=>u?Math.round(_/u*100):0;return c`<li class="gs-er">
-      <span class="gs-er-n">${x(za[l.ic]||"")}<b>${l.nome}</b></span>
+        </p>`:c`<p class="small">Ainda não há produção nem manejo registrados no sistema.</p>`}function go(){const o=q.resumoGestao(v.db,E(R())),a=v.gNumCampus;a===void 0&&na();const e=a?q.balancoCarbono(a,v.db.numeros_gestao||[],E(R())):null,t=o.feito+o.andamento+o.planejado,n=t?100*o.feito/t:0,s=o.eixos.filter(l=>l.feito+l.andamento+l.planejado>0).length,p=a&&a.mudas||{},g=t?["",`${o.feito} de ${t} lan\xE7adas`]:["","Nada aprovado ainda"],m=l=>{const u=l.feito+l.andamento+l.planejado,f=_=>u?Math.round(_/u*100):0;return c`<li class="gs-er">
+      <span class="gs-er-n">${x(Fa[l.ic]||"")}<b>${l.nome}</b></span>
       <span class="gs-bar" role="img" aria-label="${c`${l.feito} feitas, ${l.andamento} em andamento, ${l.planejado} planejadas`}"
         ><i class="gs-b1" style="width:${f(l.feito)}%"></i><i class="gs-b2" style="width:${f(l.andamento)}%"></i
         ><i class="gs-b3" style="width:${f(l.planejado)}%"></i
@@ -172,8 +172,8 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
         </div>
         <div class="dx-kpis">
           ${I(100*s/o.eixos.length,s,` / ${o.eixos.length}`,"eixos com a\xE7\xE3o lan\xE7ada",`${o.andamento} em andamento \xB7 ${o.planejado} ${o.planejado===1?"planejada":"planejadas"}`,"gacoes")}
-          ${I(o.custoAcoes?Math.min(100,100*o.economia/o.custoAcoes):0,oa(o.economia),"","de economia por ano estimada (informada pelos setores) nas a\xE7\xF5es aprovadas",`${oa(o.economiaFeita)} com as j\xE1 conclu\xEDdas \xB7 custo informado ${oa(o.custoAcoes)}`,"gacoes")}
-          ${I(o.custoMeses?100*o.receitaMeses/o.custoMeses:0,oa(o.receitaMeses),"","de arrecada\xE7\xE3o pr\xF3pria no ciclo",`custo de manuten\xE7\xE3o ${oa(o.custoMeses)}`,"gnumeros")}
+          ${I(o.custoAcoes?Math.min(100,100*o.economia/o.custoAcoes):0,ea(o.economia),"","de economia por ano estimada (informada pelos setores) nas a\xE7\xF5es aprovadas",`${ea(o.economiaFeita)} com as j\xE1 conclu\xEDdas \xB7 custo informado ${ea(o.custoAcoes)}`,"gacoes")}
+          ${I(o.custoMeses?100*o.receitaMeses/o.custoMeses:0,ea(o.receitaMeses),"","de arrecada\xE7\xE3o pr\xF3pria no ciclo",`custo de manuten\xE7\xE3o ${ea(o.custoMeses)}`,"gnumeros")}
           ${I(+p.semeadas?100*(+p.doadas||0)/+p.semeadas:0,(+p.doadas||0).toLocaleString("pt-BR"),"","mudas doadas pelo viveiro",`${(+p.municipios||0).toLocaleString("pt-BR")} munic\xEDpios \xB7 ${(+p.semeadas||0).toLocaleString("pt-BR")} produzidas`)}
         </div>
       </section>
@@ -185,7 +185,7 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
           <h3 class="sx c-azul" id="gs-cn-t">${x(j.casa)}O campus em números</h3>
           ${uo(a)}
         </section>
-        ${vo(a)}
+        ${$o(a)}
       </div>
       <details class="dx-mais" id="gs-mais" ${v.gsMais?" open":""}>
         <summary>
@@ -213,15 +213,15 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
             ${b}
           </section>
         </div>
-      </details> `}var ea=o=>(o>=100?Math.round(o):Math.round(o*10)/10).toLocaleString("pt-BR"),da=(o,a,e)=>e(o)===e(a)?e(o):`${e(o)} a ${e(a)}`,ca=o=>Math.round(o).toLocaleString("pt-BR");function vo(o){const a=c`<h3 class="sx c-verde" id="gs-co2-t">${x(j.nuvem)}Balanço de carbono (estimativa)</h3>`;if(o===void 0)return c`<section class="panel box gs-co2">
+      </details> `}var oa=o=>(o>=100?Math.round(o):Math.round(o*10)/10).toLocaleString("pt-BR"),sa=(o,a,e)=>e(o)===e(a)?e(o):`${e(o)} a ${e(a)}`,ta=o=>Math.round(o).toLocaleString("pt-BR"),vo=o=>(o.length>1?o.slice(0,-1).join(", ")+" e ":"")+o[o.length-1];function $o(o){const a=c`<h3 class="sx c-verde" id="gs-co2-t">${x(j.nuvem)}Balanço de carbono (estimativa)</h3>`;if(o===void 0)return c`<section class="panel box gs-co2">
       ${a}
       <div class="esq-l" aria-busy="true"><span></span><span></span></div>
     </section>`;if(!o)return c`<section class="panel box gs-co2" aria-labelledby="gs-co2-t">
       ${a}
       <p class="small">Aparece aqui depois que o script 22 for rodado no banco.</p>
-    </section>`;const e=q.balancoCarbono(o,v.db.numeros_gestao||[],E(R())),t=la.CARBONO,n=e.rebanho.filter(g=>g.t>0).map(g=>[`Rebanho: ${g.setor}`,`${ca(g.qtd)} ${g.qtd===1?"animal":"animais"} \xB7 metano da digest\xE3o`,g.t]).concat(e.consumos.filter(g=>g.meses>0).map(g=>[g.indicador.replace(/ \(.*\)$/,""),`${ca(g.quantidadeAno)} ${g.unidade} por ano${g.meses<12?` (m\xE9dia de ${g.meses} ${g.meses===1?"m\xEAs":"meses"})`:""}`,g.t])),s=`de ${Math.round(e.sob[0]*100)}% a ${Math.round(e.sob[e.sob.length-1]*100)}% vingando`,p=e.emite<=0?c`<p class="gs-co2-v">Ainda sem dados: o rebanho vem da Fazenda-escola e os consumos de “Números do mês”.</p>`:e.semConsumo?c`<p class="gs-co2-v">
-            <span class="chip f">Conta incompleta</span> Sem a energia e os combustíveis dos meses já fechados em “Números do mês”, só o
-            rebanho entra no que o campus emite: o balanço ainda não diz se ele é carbono neutro. O mês corrente entra quando fechar.
+    </section>`;const e=q.balancoCarbono(o,v.db.numeros_gestao||[],E(R())),t=ca.CARBONO,n=e.rebanho.filter(g=>g.t>0).map(g=>[`Rebanho: ${g.setor}`,`${ta(g.qtd)} ${g.qtd===1?"animal":"animais"} \xB7 metano da digest\xE3o`,g.t]).concat(e.consumos.filter(g=>g.meses>0).map(g=>[g.indicador.replace(/ \(.*\)$/,""),`${ta(g.quantidadeAno)} ${g.unidade} por ano${g.meses<12?` (m\xE9dia de ${g.meses} ${g.meses===1?"m\xEAs":"meses"})`:""}`,g.t])),s=`de ${Math.round(e.sob[0]*100)}% a ${Math.round(e.sob[e.sob.length-1]*100)}% vingando`,p=e.emite<=0?c`<p class="gs-co2-v">Ainda sem dados: o rebanho vem da Fazenda-escola e os consumos de “Números do mês”.</p>`:e.falta.length?c`<p class="gs-co2-v">
+            <span class="chip f">Conta incompleta</span> ${e.falta.length>1?"Faltam":"Falta"} <b>${vo(e.falta)}</b>. Sem
+            ${e.falta.length>1?"esses dados":"esse dado"}, ainda não dá para dizer se o campus é carbono neutro.
           </p>`:e.neutro&&!e.neutroCampus?c`<p class="gs-co2-v">
               <span class="chip ok">Neutro contando as mudas doadas (estimativa)</span> Só com as árvores plantadas no próprio campus a
               conta ainda não fecha; as mudas doadas para plantio contam se vingarem onde foram plantadas.
@@ -230,35 +230,43 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
                 emite.
               </p>`:c`<p class="gs-co2-v">
                 <span class="chip f">${e.talvez?"Perto de neutro":"Ainda n\xE3o \xE9 carbono neutro"}</span> Faltam
-                <b>${da(e.faltaMin,e.faltaMax,ea)} t de CO₂e por ano</b>: plantar no campus
-                <b>${da(e.mudasMin,e.mudasMax,ca)} mudas de árvore</b> fecharia a conta.
+                <b>${sa(e.faltaMin,e.faltaMax,oa)} t de CO₂e por ano</b>: plantar no campus
+                <b>${sa(e.mudasMin,e.mudasMax,ta)} mudas de árvore</b> fecharia a conta.
               </p>`;return c`<section class="panel box gs-co2" aria-labelledby="gs-co2-t">
     ${a} ${p}
     <ul class="hj-l gs-cn">
       ${n.map(g=>c`<li>
             <span><b>${g[0]}</b><small>${g[1]}</small></span
-            ><span class="gs-cn-v">${ea(g[2])} t</span>
+            ><span class="gs-cn-v">${oa(g[2])} t</span>
           </li>`)}
       <li class="gs-co2-tot">
         <span><b>Emite por ano</b></span
-        ><span class="gs-cn-v">${ea(e.emite)} t</span>
+        ><span class="gs-cn-v">${oa(e.emite)} t</span>
       </li>
       <li>
         <span
           ><b>Captura das árvores plantadas no campus</b
-          ><small>${ca(e.arvoresCampus)} ${e.arvoresCampus===1?"muda":"mudas"} · ${s}</small></span
-        ><span class="gs-cn-v">${da(e.capCampus[0],e.capCampus[1],ea)} t</span>
+          ><small>${ta(e.arvoresCampus)} ${e.arvoresCampus===1?"muda":"mudas"} · ${s}</small></span
+        ><span class="gs-cn-v">${sa(e.capCampus[0],e.capCampus[1],oa)} t</span>
       </li>
       <li>
         <span
           ><b>Captura das mudas de árvore doadas para plantio</b
-          ><small>${ca(e.arvoresDoadas)} ${e.arvoresDoadas===1?"muda doada":"mudas doadas"} · ${s}</small></span
-        ><span class="gs-cn-v">${da(e.capDoadas[0],e.capDoadas[1],ea)} t</span>
+          ><small>${ta(e.arvoresDoadas)} ${e.arvoresDoadas===1?"muda doada":"mudas doadas"} · ${s}</small></span
+        ><span class="gs-cn-v">${sa(e.capDoadas[0],e.capDoadas[1],oa)} t</span>
       </li>
       <li class="gs-co2-tot">
         <span><b>Captura por ano</b></span
-        ><span class="gs-cn-v">${da(e.capMin,e.capMax,ea)} t</span>
+        ><span class="gs-cn-v">${sa(e.capMin,e.capMax,oa)} t</span>
       </li>
+      ${e.arvoresAntes>0&&c`<li class="gs-co2-antes">
+          <span
+            ><b>Mudas doadas antes do sistema (fora da conta)</b
+            ><small
+              >${ta(e.arvoresAntes)} ${e.arvoresAntes===1?"\xE1rvore":"\xE1rvores"} · ${s} · doadas antes do registro por município</small
+            ></span
+          ><span class="gs-cn-v">${sa(e.capAntes[0],e.capAntes[1],oa)} t</span>
+        </li>`}
     </ul>
     <details class="dx-como gs-co2-d">
       <summary>Como a conta é feita</summary>
@@ -277,7 +285,7 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
         carbono.
       </p>
     </details>
-  </section>`}function sa(){v.gBuscando||(v.gBuscando=!0,v.api.numerosCampus().catch(()=>null).then(o=>{v.gBuscando=!1,o&&o.ciclo&&o.ciclo.ini&&o.ciclo.fim&&Object.assign(la.GESTAO.CICLO,o.ciclo),v.mudar({gNumCampus:o?q.ajustarNumerosCampus(o):null})}))}function $o(){const o=la.GESTAO.CICLO,a=v.gNumCampus===void 0;return a&&sa(),c`<div class="hs-sec" id="hs-ciclo">
+  </section>`}function na(){v.gBuscando||(v.gBuscando=!0,v.api.numerosCampus().catch(()=>null).then(o=>{v.gBuscando=!1,o&&o.ciclo&&o.ciclo.ini&&o.ciclo.fim&&Object.assign(ca.GESTAO.CICLO,o.ciclo),v.mudar({gNumCampus:o?q.ajustarNumerosCampus(o):null})}))}function bo(){const o=ca.GESTAO.CICLO,a=v.gNumCampus===void 0;return a&&na(),c`<div class="hs-sec" id="hs-ciclo">
     <div class="hs-rec panel">
       <div class="hs-rec-t">
         <h2>Ciclo da gestão</h2>
@@ -292,7 +300,7 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
         <button type="button" class="b p" data-gciclo="1"${a?x(" disabled"):""}>${a?"Buscando\u2026":"Salvar o ciclo"}</button>
       </div>
     </div>
-  </div>`}var bo=()=>v.eu&&v.eu.orgao?"setor:"+v.eu.orgao:"",fo=()=>wa("acoes_gestao",null,bo()),ho=()=>wa("numeros_gestao");function Co(){const o=[].concat((v.db.acoes_gestao||[]).filter(n=>n.aprovacao==="Enviado").map(n=>["acoes_gestao",n])).concat((v.db.numeros_gestao||[]).filter(n=>n.aprovacao==="Enviado").map(n=>["numeros_gestao",n])),a=n=>(v.db.pessoas.find(s=>s.id===n)||{}).nome||"",e=v.gapMais||100,t=([n,s])=>{const p=n==="acoes_gestao",g=p?[s.setor,s.custo>0?`custo ${U(s.custo)}`:"",s.economia>0?`economia ${U(s.economia)} por ano`:"",+s.pessoas>0?`${s.pessoas} pessoas`:""]:[s.setor,s.fonte?`fonte: ${s.fonte}`:""],m=q.tipoIndicador(s.indicador)==="consumo"?`${(+s.valor||0).toLocaleString("pt-BR",{maximumFractionDigits:2})} ${q.unidadeIndicador(s.indicador)}`:U(s.valor),r=p?s.titulo:`${s.indicador}: ${m}`,b=p?[]:(v.db.numeros_gestao||[]).filter(l=>l.id!==s.id&&l.mes===s.mes&&l.indicador===s.indicador&&(l.setor||"")!==(s.setor||""));return c`<li class="at-item gs-ap" data-id="${s.id}">
+  </div>`}var fo=()=>v.eu&&v.eu.orgao?"setor:"+v.eu.orgao:"",ho=()=>wa("acoes_gestao",null,fo()),Co=()=>wa("numeros_gestao");function qo(){const o=[].concat((v.db.acoes_gestao||[]).filter(n=>n.aprovacao==="Enviado").map(n=>["acoes_gestao",n])).concat((v.db.numeros_gestao||[]).filter(n=>n.aprovacao==="Enviado").map(n=>["numeros_gestao",n])),a=n=>(v.db.pessoas.find(s=>s.id===n)||{}).nome||"",e=v.gapMais||100,t=([n,s])=>{const p=n==="acoes_gestao",g=p?[s.setor,s.custo>0?`custo ${U(s.custo)}`:"",s.economia>0?`economia ${U(s.economia)} por ano`:"",+s.pessoas>0?`${s.pessoas} pessoas`:""]:[s.setor,s.fonte?`fonte: ${s.fonte}`:""],m=q.tipoIndicador(s.indicador)==="consumo"?`${(+s.valor||0).toLocaleString("pt-BR",{maximumFractionDigits:2})} ${q.unidadeIndicador(s.indicador)}`:U(s.valor),r=p?s.titulo:`${s.indicador}: ${m}`,b=p?[]:(v.db.numeros_gestao||[]).filter(l=>l.id!==s.id&&l.mes===s.mes&&l.indicador===s.indicador&&(l.setor||"")!==(s.setor||""));return c`<li class="at-item gs-ap" data-id="${s.id}">
       <div class="at-txt">
         <span class="at-tag">${p?c`${q.eixosDe(s).join(", ")} · ${s.situacao}`:c`Número do mês · ${W(s.mes)}`}</span>
         <b>${p?s.titulo:c`${s.indicador}: ${m}`}</b>
@@ -361,7 +369,7 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
               ${x(j.passos)}<b>Nada esperando aprovação</b>
               <p>Quando um setor lançar uma ação ou um número do mês, ele aparece aqui.</p>
             </div>
-          </div>`}`}async function qo(o){if(!q.direcao(v.eu))return;if(!o.length)return F("Marque \u201CSelecionar\u201D nos lan\xE7amentos que quer aprovar.");let a=0,e=0,t="";for(const p of o){const[g,m]=String(p).split(":"),r=(v.db[g]||[]).find(f=>f.id===m);if(!r||r.aprovacao!=="Enviado"){e++;continue}F(`Aprovando ${a+1} de ${o.length}\u2026`);const b=Object.assign({},r,{aprovacao:"Aprovado",motivo:null}),l=q.validar(v.db,g,b,r,v.eu);if(l){t=t||l;continue}const u=await ka(g,b,r);u.ok?a++:t=t||u.msg||"N\xE3o foi poss\xEDvel gravar."}v.gsel&&o.forEach(p=>v.gsel.delete(p));const n=o.length-a-e;if(!a&&!n)return F("Os marcados j\xE1 tinham sido decididos: a lista foi atualizada."),ra(),_a(0);const s=pa().length-n;F((a?`${a} ${a===1?"aprovado":"aprovados"}: j\xE1 ${a===1?"conta":"contam"} no painel.`:"Nenhum aprovado.")+(n>0?` ${n} ${n===1?"ficou":"ficaram"} na lista: ${t||"o servidor n\xE3o respondeu; tente de novo."}`:"")+(s>0?` ${s.toLocaleString("pt-BR")} ${s===1?"continua esperando":"continuam esperando"} (n\xE3o ${s===1?"estava marcado":"estavam marcados"}).`:"")),ra(),_a(0)}var Ba=()=>{const o=new Set(v.gsel||[]);return document.querySelectorAll("#view [data-gsel]").forEach(a=>a.checked?o.add(a.dataset.gsel):o.delete(a.dataset.gsel)),[...o]},So=()=>{const o=new Set(pa());return Ba().filter(a=>o.has(a))};function Ao(){const o=pa(),a=v.gsel||new Set,e=o.length>0&&o.every(t=>a.has(t));v.gsel=e?new Set:new Set(o),document.querySelectorAll("#view [data-gsel]").forEach(t=>t.checked=v.gsel.has(t.dataset.gsel)),Qa()}function Qa(){const o=So().length,a=pa().length,e=document.querySelector("#gs-marcados"),t=document.querySelector("#view [data-gselall] .gs-t");e&&(e.textContent=o?`${o.toLocaleString("pt-BR")} de ${a.toLocaleString("pt-BR")} marcados.`:""),t&&(t.textContent=a&&o===a?"Desmarcar todos":`Selecionar todos (${a.toLocaleString("pt-BR")})`)}document.addEventListener("change",o=>{const a=o.target&&o.target.closest&&o.target.closest("#view [data-gsel]");a&&(v.gsel=v.gsel||new Set,a.checked?v.gsel.add(a.dataset.gsel):v.gsel.delete(a.dataset.gsel),Qa())});var pa=()=>["acoes_gestao","numeros_gestao"].flatMap(o=>(v.db[o]||[]).filter(a=>a.aprovacao==="Enviado").map(a=>o+":"+a.id)),Ra=new Set;async function jo(o,a){if(!Ra.has(o)){Ra.add(o);try{return await xo(o,a)}finally{Ra.delete(o)}}}async function xo(o,a){const[e,t]=String(o).split(":"),n=(v.db[e]||[]).find(f=>f.id===t);if(!n||!q.direcao(v.eu))return;const s=document.getElementById("gmot-"+t),p=s&&s.closest(".gs-mot"),g=s&&s.value||"";if(!a&&!g.trim()){if(p&&p.hidden){p.hidden=!1,s.focus();return}if(s){let f=p&&p.querySelector(".gs-mot-err");p&&!f&&(f=document.createElement("p"),f.className="err gs-mot-err",f.id="gmot-err-"+t,p.appendChild(f)),f&&(f.textContent="Escreva o motivo para devolver: o setor l\xEA e corrige.",s.setAttribute("aria-describedby",f.id)),s.setAttribute("aria-invalid","true"),s.focus()}F("Para devolver, escreva o motivo (o setor v\xEA).");return}const m=Object.assign({},n,{aprovacao:a?"Aprovado":"Devolvido",motivo:a?null:g.trim()}),r=q.validar(v.db,e,m,n,v.eu);if(r)return F(r);const b=await ka(e,m,n);if(!b.ok)return F(b.msg||"N\xE3o foi poss\xEDvel gravar.");F(a?"Aprovado: j\xE1 conta no painel.":"Devolvido ao setor, com o motivo.");const l=[...document.querySelectorAll("#view .gs-ap")],u=l.findIndex(f=>f.dataset.id===t);ra(),_a(u)}function _a(o){const a=[...document.querySelectorAll("#view .gs-ap")],e=a[Math.min(Math.max(o,0),a.length-1)],t=e&&e.querySelector("button"),n=document.querySelector("#view h1, #view h2"),s=t||n;s&&(t||s.setAttribute("tabindex","-1"),s.focus({preventScroll:!1}))}var yo=()=>{const o=(v.db.pessoas||[]).filter(e=>q.DO_PROJETO.includes(e.perfil)&&q.CAMPUS.includes(e.campus)&&e.ativo!==!1),a=o.length>0&&c`<section class="panel box g-pr" aria-labelledby="g-pr-t">
+          </div>`}`}async function So(o){if(!q.direcao(v.eu))return;if(!o.length)return z("Marque \u201CSelecionar\u201D nos lan\xE7amentos que quer aprovar.");let a=0,e=0,t="";for(const p of o){const[g,m]=String(p).split(":"),r=(v.db[g]||[]).find(f=>f.id===m);if(!r||r.aprovacao!=="Enviado"){e++;continue}z(`Aprovando ${a+1} de ${o.length}\u2026`);const b=Object.assign({},r,{aprovacao:"Aprovado",motivo:null}),l=q.validar(v.db,g,b,r,v.eu);if(l){t=t||l;continue}const u=await ka(g,b,r);u.ok?a++:t=t||u.msg||"N\xE3o foi poss\xEDvel gravar."}v.gsel&&o.forEach(p=>v.gsel.delete(p));const n=o.length-a-e;if(!a&&!n)return z("Os marcados j\xE1 tinham sido decididos: a lista foi atualizada."),da(),_a(0);const s=pa().length-n;z((a?`${a} ${a===1?"aprovado":"aprovados"}: j\xE1 ${a===1?"conta":"contam"} no painel.`:"Nenhum aprovado.")+(n>0?` ${n} ${n===1?"ficou":"ficaram"} na lista: ${t||"o servidor n\xE3o respondeu; tente de novo."}`:"")+(s>0?` ${s.toLocaleString("pt-BR")} ${s===1?"continua esperando":"continuam esperando"} (n\xE3o ${s===1?"estava marcado":"estavam marcados"}).`:"")),da(),_a(0)}var Ba=()=>{const o=new Set(v.gsel||[]);return document.querySelectorAll("#view [data-gsel]").forEach(a=>a.checked?o.add(a.dataset.gsel):o.delete(a.dataset.gsel)),[...o]},Ao=()=>{const o=new Set(pa());return Ba().filter(a=>o.has(a))};function jo(){const o=pa(),a=v.gsel||new Set,e=o.length>0&&o.every(t=>a.has(t));v.gsel=e?new Set:new Set(o),document.querySelectorAll("#view [data-gsel]").forEach(t=>t.checked=v.gsel.has(t.dataset.gsel)),Qa()}function Qa(){const o=Ao().length,a=pa().length,e=document.querySelector("#gs-marcados"),t=document.querySelector("#view [data-gselall] .gs-t");e&&(e.textContent=o?`${o.toLocaleString("pt-BR")} de ${a.toLocaleString("pt-BR")} marcados.`:""),t&&(t.textContent=a&&o===a?"Desmarcar todos":`Selecionar todos (${a.toLocaleString("pt-BR")})`)}document.addEventListener("change",o=>{const a=o.target&&o.target.closest&&o.target.closest("#view [data-gsel]");a&&(v.gsel=v.gsel||new Set,a.checked?v.gsel.add(a.dataset.gsel):v.gsel.delete(a.dataset.gsel),Qa())});var pa=()=>["acoes_gestao","numeros_gestao"].flatMap(o=>(v.db[o]||[]).filter(a=>a.aprovacao==="Enviado").map(a=>o+":"+a.id)),Ra=new Set;async function xo(o,a){if(!Ra.has(o)){Ra.add(o);try{return await yo(o,a)}finally{Ra.delete(o)}}}async function yo(o,a){const[e,t]=String(o).split(":"),n=(v.db[e]||[]).find(f=>f.id===t);if(!n||!q.direcao(v.eu))return;const s=document.getElementById("gmot-"+t),p=s&&s.closest(".gs-mot"),g=s&&s.value||"";if(!a&&!g.trim()){if(p&&p.hidden){p.hidden=!1,s.focus();return}if(s){let f=p&&p.querySelector(".gs-mot-err");p&&!f&&(f=document.createElement("p"),f.className="err gs-mot-err",f.id="gmot-err-"+t,p.appendChild(f)),f&&(f.textContent="Escreva o motivo para devolver: o setor l\xEA e corrige.",s.setAttribute("aria-describedby",f.id)),s.setAttribute("aria-invalid","true"),s.focus()}z("Para devolver, escreva o motivo (o setor v\xEA).");return}const m=Object.assign({},n,{aprovacao:a?"Aprovado":"Devolvido",motivo:a?null:g.trim()}),r=q.validar(v.db,e,m,n,v.eu);if(r)return z(r);const b=await ka(e,m,n);if(!b.ok)return z(b.msg||"N\xE3o foi poss\xEDvel gravar.");z(a?"Aprovado: j\xE1 conta no painel.":"Devolvido ao setor, com o motivo.");const l=[...document.querySelectorAll("#view .gs-ap")],u=l.findIndex(f=>f.dataset.id===t);da(),_a(u)}function _a(o){const a=[...document.querySelectorAll("#view .gs-ap")],e=a[Math.min(Math.max(o,0),a.length-1)],t=e&&e.querySelector("button"),n=document.querySelector("#view h1, #view h2"),s=t||n;s&&(t||s.setAttribute("tabindex","-1"),s.focus({preventScroll:!1}))}var Eo=()=>{const o=(v.db.pessoas||[]).filter(e=>q.DO_PROJETO.includes(e.perfil)&&q.CAMPUS.includes(e.campus)&&e.ativo!==!1),a=o.length>0&&c`<section class="panel box g-pr" aria-labelledby="g-pr-t">
       <h3 id="g-pr-t">Do projeto, com acesso à gestão pelo botão “Espaço”</h3>
       <p class="muted">
         Usam o mesmo e-mail e a mesma senha do projeto e trocam de espaço pelo botão “Espaço”, no alto. Para dar ou tirar esse acesso, peça
@@ -375,11 +383,11 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
               >
             </li>`)}
       </ul>
-    </section>`;return c`${wa("pessoas",e=>q.CAMPUS.includes(e.perfil))}${a}${q.direcao(v.eu)?c`${$o()}${to()}`:""}`},ha=window.SQC=window.SQC||{},{html:M,cru:H}=ha.html,Ua=ha.dados,Ca=ha.regras,ta=ha.estado,G=o=>Math.round(+o||0).toLocaleString("pt-BR"),qa=(o,a,e)=>`${G(o)} ${Math.round(o)===1?a:e}`,La=o=>o.un==="R$"?`R$\xA0${G(o.v)}`:G(o.v);function Sa(o,a,e){const t=Ca.MARCOS.find(p=>p[0]===a),n=o.num[a]||0,s=t[3].find(p=>n<p);return I(s?100*n/s:100,G(n),s?` / ${G(s)}`:"",e,s?`pr\xF3ximo marco: ${G(s)}`:"todos os marcos alcan\xE7ados","gacoes")}function Na(o,a){const e=o.filter(Boolean);return e.length?M`<ul class="hj-l gs-cn">
+    </section>`;return c`${wa("pessoas",e=>q.CAMPUS.includes(e.perfil))}${a}${q.direcao(v.eu)?c`${bo()}${to()}`:""}`},ha=window.SQC=window.SQC||{},{html:M,cru:H}=ha.html,Ua=ha.dados,Ca=ha.regras,ia=ha.estado,N=o=>Math.round(+o||0).toLocaleString("pt-BR"),qa=(o,a,e)=>`${N(o)} ${Math.round(o)===1?a:e}`,La=o=>o.un==="R$"?`R$\xA0${N(o.v)}`:N(o.v);function Sa(o,a,e){const t=Ca.MARCOS.find(p=>p[0]===a),n=o.num[a]||0,s=t[3].find(p=>n<p);return I(s?100*n/s:100,N(n),s?` / ${N(s)}`:"",e,s?`pr\xF3ximo marco: ${N(s)}`:"todos os marcos alcan\xE7ados","gacoes")}function Ga(o,a){const e=o.filter(Boolean);return e.length?M`<ul class="hj-l gs-cn">
         ${e.map(t=>M`<li>
               <span><b>${t[0]}</b>${t[2]&&M`<small>${t[2]}</small>`}</span><span class="gs-cn-v">${t[1]}</span>
             </li>`)}
-      </ul>`:M`<p class="small">${a}</p>`}function Eo(){const o=ta.gNumCampus;o===void 0&&sa();const a=Ca.conquistasGestao(ta.db,o||{},E(R())),e=Object.fromEntries(a.destaques.map(r=>[r.k,r])),t=(r,b)=>e[r]&&[b||e[r].rot,La(e[r]),e[r].sub],n=a.marcos.filter(r=>r.feito).reduce((r,b)=>r+(b.de||1),0),s=M`<div class="head dx-cab gs-cab">
+      </ul>`:M`<p class="small">${a}</p>`}function Mo(){const o=ia.gNumCampus;o===void 0&&na();const a=Ca.conquistasGestao(ia.db,o||{},E(R())),e=Object.fromEntries(a.destaques.map(r=>[r.k,r])),t=(r,b)=>e[r]&&[b||e[r].rot,La(e[r]),e[r].sub],n=a.marcos.filter(r=>r.feito).reduce((r,b)=>r+(b.de||1),0),s=M`<div class="head dx-cab gs-cab">
     <div>
       <h2>Conquistas</h2>
       <p>O que a gestão do campus já entregou desde ${h(Ua.GESTAO.CICLO.ini)}</p>
@@ -395,15 +403,15 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
             Quando uma ação for marcada como feita em Ações e aprovada pela Direção-Geral, ela aparece aqui — e também as entregas, os
             eventos, as capacitações e os números da fazenda.
           </p>
-        </section>`;const p=(ta.agAb||{}).gq||{},g=r=>M`<li>
+        </section>`;const p=(ia.agAb||{}).gq||{},g=r=>M`<li>
       <span
         ><b>${r.titulo}</b
         ><small
           >${Ca.eixosDe(r).join(", ")} · pronto em
-          ${h(r.fim)}${r.setor?M` · ${r.setor}`:""}${+r.pessoas>0?M` · ${qa(r.pessoas,"pessoa","pessoas")}`:""}${+r.economia>0?M` · economia de R$\u00a0${G(r.economia)} por ano`:""}</small
+          ${h(r.fim)}${r.setor?M` · ${r.setor}`:""}${+r.pessoas>0?M` · ${qa(r.pessoas,"pessoa","pessoas")}`:""}${+r.economia>0?M` · economia de R$\u00a0${N(r.economia)} por ano`:""}</small
         ></span
       ><span class="gq-a"
-        >${r.evidencia&&H(Ia(r.evidencia,M`${H('Evid\xEAncia<span class="so"> de ')}${r.titulo}${H(" (abre em outra aba)</span>")}`,"b"))}${(ta.db.fotos_gestao||[]).some(b=>b.acao===r.id)&&M`<button type="button" class="b" data-gfotos="${r.id}">Fotos<span class="so"> de ${r.titulo}</span></button>`}<button
+        >${r.evidencia&&H(Ia(r.evidencia,M`${H('Evid\xEAncia<span class="so"> de ')}${r.titulo}${H(" (abre em outra aba)</span>")}`,"b"))}${(ia.db.fotos_gestao||[]).some(b=>b.acao===r.id)&&M`<button type="button" class="b" data-gfotos="${r.id}">Fotos<span class="so"> de ${r.titulo}</span></button>`}<button
           type="button"
           class="b"
           data-edit="acoes_gestao:${r.id}"
@@ -424,7 +432,7 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
       <section class="dx-topo panel gs-dx gs-dx-c" aria-label="Conquistas em números">
         <div class="dx-exec">
           <span class="dx-rot">Ações concluídas</span>
-          <div class="dx-exec-num"><b>${G(a.num.acoes)}</b></div>
+          <div class="dx-exec-num"><b>${N(a.num.acoes)}</b></div>
           <div><span class="chip ${n?"ok":""}">${qa(n,"marco alcan\xE7ado","marcos alcan\xE7ados")}</span></div>
           <p class="small gq-txt">${a.texto}</p>
         </div>
@@ -436,11 +444,11 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
       <div class="two">
         <section class="panel box" aria-labelledby="gq-p-t">
           <h2 class="sx c-roxo" id="gq-p-t">${H(j.gente)}Pessoas</h2>
-          ${Na([t("servidores"),t("capacitados"),e.terceirizados&&["A\xE7\xF5es com os terceirizados",G(e.terceirizados.v),e.terceirizados.sub],t("eventos","Eventos e feiras"),t("publico")],"Servidores novos, capacita\xE7\xF5es, a\xE7\xF5es com os terceirizados e eventos aparecem aqui quando forem feitos e aprovados.")}
+          ${Ga([t("servidores"),t("capacitados"),e.terceirizados&&["A\xE7\xF5es com os terceirizados",N(e.terceirizados.v),e.terceirizados.sub],t("eventos","Eventos e feiras"),t("publico")],"Servidores novos, capacita\xE7\xF5es, a\xE7\xF5es com os terceirizados e eventos aparecem aqui quando forem feitos e aprovados.")}
         </section>
         <section class="panel box" aria-labelledby="gq-c-t">
           <h2 class="sx c-azul" id="gq-c-t">${H(j.casa)}Campus, fazenda e comunidade</h2>
-          ${Na([t("entregas"),t("parcerias"),t("mudas"),t("refeitorio"),t("economia")],"Entregas, parcerias e os n\xFAmeros da fazenda aparecem aqui quando houver.")}
+          ${Ga([t("entregas"),t("parcerias"),t("mudas"),t("refeitorio"),t("economia")],"Entregas, parcerias e os n\xFAmeros da fazenda aparecem aqui quando houver.")}
           <p class="small">
             Os números da fazenda, do viveiro e do projeto de manejo são os mesmos das abas deles, desde ${h(Ua.GESTAO.CICLO.ini)}.
           </p>
@@ -453,9 +461,9 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
       <details class="panel dx-mais gq-mais">
         <summary><span class="dx-mais-t"><b>Todos os marcos</b><small>alcançados e o próximo de cada assunto</small></span></summary>
         <p class="small">De cada assunto, o maior marco alcançado e o próximo a alcançar.</p>
-        ${Na(a.marcos.map(r=>[r.titulo,r.feito?"alcan\xE7ado":`${r.meta-r.atual===1?"falta":"faltam"} ${G(r.meta-r.atual)}`,r.feito?r.de>1?`${r.de} marcos neste assunto`:"":`${G(r.atual)} de ${G(r.meta)}`]),"")}
-      </details>`}async function Mo(){const o=Ca.conquistasGestao(ta.db,ta.gNumCampus||{},E(R())),a={"A\xE7\xF5es conclu\xEDdas":"a\xE7\xE3o conclu\xEDda",Entregas:"entrega","Parcerias firmadas":"parceria firmada","Eventos e feiras":"evento ou feira","Pessoas capacitadas":"pessoa capacitada","A\xE7\xF5es com os terceirizados":"a\xE7\xE3o com os terceirizados","Servidores novos":"servidor novo","Participa\xE7\xF5es em eventos e forma\xE7\xF5es":"participa\xE7\xE3o em eventos e forma\xE7\xF5es","Mudas doadas":"muda doada","Litros de leite no refeit\xF3rio":"litro de leite no refeit\xF3rio"},e=n=>n.un==="R$"?`\u2022 ${n.rot}: ${La(n)}`:`\u2022 ${La(n)} ${+n.v==1&&a[n.rot]?a[n.rot]:n.rot.toLowerCase()}${n.un?" "+n.un:""}`,t=[o.texto,"",...o.destaques.map(n=>e(n)+(n.sub?` (${n.sub})`:""))].join(`
-`);try{await navigator.clipboard.writeText(t),F("Resumo copiado. Cole onde quiser divulgar.")}catch{F("N\xE3o foi poss\xEDvel copiar neste navegador. Selecione o texto do resumo e copie.")}}var Aa=window.SQC=window.SQC||{},{html:S,cru:na}=Aa.html,Oo=Aa.dados,ja=Aa.regras,V=Aa.estado,Va={EN:"c-azul",PE:"c-roxo",EX:"c-verde",GE:"c-mar",AE:"c-terra",CI:"c-ouro",IN:"c-terra2",RH:"c-oliva"},Do={feito:["ok","Contemplada"],andamento:["f","Em andamento"],planejado:["","Planejada"],relacionado:["info","S\xF3 registro relacionado"],"":["f","Ainda sem registro"]},L=o=>Math.round(+o||0).toLocaleString("pt-BR"),xa=(o,a,e)=>`${L(o)} ${Math.round(o)===1?a:e}`,Wa=o=>String(o||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();function wo(o){const a=[];return o.acoes.slice().sort((e,t)=>String(t.fim||t.inicio||"").localeCompare(String(e.fim||e.inicio||""))).forEach(e=>a.push(S`<li>
+        ${Ga(a.marcos.map(r=>[r.titulo,r.feito?"alcan\xE7ado":`${r.meta-r.atual===1?"falta":"faltam"} ${N(r.meta-r.atual)}`,r.feito?r.de>1?`${r.de} marcos neste assunto`:"":`${N(r.atual)} de ${N(r.meta)}`]),"")}
+      </details>`}async function Oo(){const o=Ca.conquistasGestao(ia.db,ia.gNumCampus||{},E(R())),a={"A\xE7\xF5es conclu\xEDdas":"a\xE7\xE3o conclu\xEDda",Entregas:"entrega","Parcerias firmadas":"parceria firmada","Eventos e feiras":"evento ou feira","Pessoas capacitadas":"pessoa capacitada","A\xE7\xF5es com os terceirizados":"a\xE7\xE3o com os terceirizados","Servidores novos":"servidor novo","Participa\xE7\xF5es em eventos e forma\xE7\xF5es":"participa\xE7\xE3o em eventos e forma\xE7\xF5es","Mudas doadas":"muda doada","Litros de leite no refeit\xF3rio":"litro de leite no refeit\xF3rio"},e=n=>n.un==="R$"?`\u2022 ${n.rot}: ${La(n)}`:`\u2022 ${La(n)} ${+n.v==1&&a[n.rot]?a[n.rot]:n.rot.toLowerCase()}${n.un?" "+n.un:""}`,t=[o.texto,"",...o.destaques.map(n=>e(n)+(n.sub?` (${n.sub})`:""))].join(`
+`);try{await navigator.clipboard.writeText(t),z("Resumo copiado. Cole onde quiser divulgar.")}catch{z("N\xE3o foi poss\xEDvel copiar neste navegador. Selecione o texto do resumo e copie.")}}var Aa=window.SQC=window.SQC||{},{html:S,cru:ra}=Aa.html,Do=Aa.dados,ja=Aa.regras,V=Aa.estado,Va={EN:"c-azul",PE:"c-roxo",EX:"c-verde",GE:"c-mar",AE:"c-terra",CI:"c-ouro",IN:"c-terra2",RH:"c-oliva"},wo={feito:["ok","Contemplada"],andamento:["f","Em andamento"],planejado:["","Planejada"],relacionado:["info","S\xF3 registro relacionado"],"":["f","Ainda sem registro"]},L=o=>Math.round(+o||0).toLocaleString("pt-BR"),xa=(o,a,e)=>`${L(o)} ${Math.round(o)===1?a:e}`,Wa=o=>String(o||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();function Ro(o){const a=[];return o.acoes.slice().sort((e,t)=>String(t.fim||t.inicio||"").localeCompare(String(e.fim||e.inicio||""))).forEach(e=>a.push(S`<li>
           <span
             ><b>${e.titulo}</b
             ><small
@@ -469,7 +477,7 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
         >
       </li>`)),o.numeros&&a.push(S`<li>
         <span><b>${xa(o.numeros,"lan\xE7amento","lan\xE7amentos")}</b><small>Números do mês</small></span>
-      </li>`),a}function Ro(){const o=V.gNumCampus;o===void 0&&sa();const a=ja.planoAndamento(V.db,o||null,E(R())),e=a.total?Math.round(100*a.feito/a.total):0,t=(V.db.acoes_gestao||[]).filter(d=>d.aprovacao==="Aprovado"),n=t.filter(d=>ja.planoDe("acoes_gestao",d).length).length,s=(V.agF||{}).gpl||"",p=Wa((V.agQ||{}).gpl||"").trim(),g=(V.agAb||{}).gpl||{},m=d=>(!s||(s==="sem"?!d.estado:s==="feito"?d.estado==="feito":s==="rel"?d.estado==="relacionado":d.estado==="andamento"||d.estado==="planejado"))&&(!p||Wa(d.cod+" "+d.texto+" "+d.acoes.map(y=>y.titulo).join(" ")).includes(p)),r=d=>!d.estado,b=d=>d.itens.filter(r).length,l=a.dims.reduce((d,y)=>d+b(y),0),u=a.dims.filter(b).sort((d,y)=>b(y)-b(d)),f=ja.podeGravar(V.eu,"acoes_gestao"),_=d=>new Set((V.db.acoes_gestao||[]).filter(y=>y.aprovacao===d).flatMap(y=>ja.planoDe("acoes_gestao",y))),C=_("Enviado"),K=_("Devolvido"),va=l>0&&S`<section class="panel pl-foco" aria-labelledby="pl-f-t">
+      </li>`),a}function _o(){const o=V.gNumCampus;o===void 0&&na();const a=ja.planoAndamento(V.db,o||null,E(R())),e=a.total?Math.round(100*a.feito/a.total):0,t=(V.db.acoes_gestao||[]).filter(d=>d.aprovacao==="Aprovado"),n=t.filter(d=>ja.planoDe("acoes_gestao",d).length).length,s=(V.agF||{}).gpl||"",p=Wa((V.agQ||{}).gpl||"").trim(),g=(V.agAb||{}).gpl||{},m=d=>(!s||(s==="sem"?!d.estado:s==="feito"?d.estado==="feito":s==="rel"?d.estado==="relacionado":d.estado==="andamento"||d.estado==="planejado"))&&(!p||Wa(d.cod+" "+d.texto+" "+d.acoes.map(y=>y.titulo).join(" ")).includes(p)),r=d=>!d.estado,b=d=>d.itens.filter(r).length,l=a.dims.reduce((d,y)=>d+b(y),0),u=a.dims.filter(b).sort((d,y)=>b(y)-b(d)),f=ja.podeGravar(V.eu,"acoes_gestao"),_=d=>new Set((V.db.acoes_gestao||[]).filter(y=>y.aprovacao===d).flatMap(y=>ja.planoDe("acoes_gestao",y))),C=_("Enviado"),K=_("Devolvido"),va=l>0&&S`<section class="panel pl-foco" aria-labelledby="pl-f-t">
       <div>
         <h2 id="pl-f-t">${l===1?"1 a\xE7\xE3o do plano ainda sem registro":`${L(l)} a\xE7\xF5es do plano ainda sem registro`}</h2>
         <p>${u.length>1?"Onde faltam mais: ":""}${u.slice(0,3).map(d=>`${d.nome} (${b(d)})`).join(", ")}</p>
@@ -480,12 +488,12 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
       <h2>Plano de ação</h2>
       <p>
         As ${L(a.total)} ações do plano de ação da gestão 2024–2028, por dimensão, com o que já foi feito para cada uma desde
-        ${h(Oo.GESTAO.CICLO.ini)}
+        ${h(Do.GESTAO.CICLO.ini)}
       </p>
     </div>
     <div class="acts"><button type="button" class="b p" data-tab="gacoes">Registrar em Ações</button></div>
   </div>`,Oa=d=>S`<li class="pl-d ${Va[d.pre]||""}">
-      <span class="pl-dn">${na(j[d.ic]||"")}<b>${d.nome}</b></span>
+      <span class="pl-dn">${ra(j[d.ic]||"")}<b>${d.nome}</b></span>
       <span
         class="pl-db"
         role="img"
@@ -496,7 +504,7 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
       <span class="pl-dq"
         >${d.feito} de ${d.total}${d.andamento+d.planejado>0&&S`<small> · ${d.andamento+d.planejado} em andamento</small>`}</span
       >
-    </li>`,Da=d=>{const y=Do[d.estado],Z=wo(d);return S`<li class="pl-i ${r(d)?"pl-falta":""}">
+    </li>`,Da=d=>{const y=wo[d.estado],Z=Ro(d);return S`<li class="pl-i ${r(d)?"pl-falta":""}">
       <div class="pl-it">
         <span class="pl-c">${d.cod}</span>
         <p>${d.texto}</p>
@@ -506,9 +514,9 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
         ${Z}
       </ul>`}
       ${r(d)&&(C.has(d.cod)?S`<p class="small pl-esp">Já há uma ação enviada, esperando a aprovação.</p>`:K.has(d.cod)?S`<p class="small pl-esp">Já há uma ação devolvida para corrigir, na aba Ações.</p>`:f&&S`<button type="button" class="b" data-new="acoes_gestao" data-pre="plano:${d.cod}">Registrar ação<span class="so"> para ${d.cod}: ${d.texto}</span></button>`)}
-    </li>`},B=(d,y)=>{const Z=d.itens.filter(m).sort(($,D)=>r(D)-r($));if(!Z.length)return"";const i=p||s?!0:d.pre in g?g[d.pre]:!1;return S`<details class="ag-g pl-g ${Va[d.pre]||""}" data-agm="gpl" data-agk="${d.pre}" ${na(i?"open":"")}>
+    </li>`},B=(d,y)=>{const Z=d.itens.filter(m).sort(($,D)=>r(D)-r($));if(!Z.length)return"";const i=p||s?!0:d.pre in g?g[d.pre]:!1;return S`<details class="ag-g pl-g ${Va[d.pre]||""}" data-agm="gpl" data-agk="${d.pre}" ${ra(i?"open":"")}>
       <summary>
-        <span class="ag-n">${na(j[d.ic]||"")}<b>${d.nome}</b><span class="ag-q">${xa(d.total,"a\xE7\xE3o","a\xE7\xF5es")}</span></span
+        <span class="ag-n">${ra(j[d.ic]||"")}<b>${d.nome}</b><span class="ag-q">${xa(d.total,"a\xE7\xE3o","a\xE7\xF5es")}</span></span
         ><span class="ag-v"
           >${b(d)>0&&S`<span class="chip f">${b(d)} sem registro</span>`}<span class="chip ${d.feito?"ok":""}">${d.feito} ${d.feito===1?"contemplada":"contempladas"}</span></span
         >
@@ -537,7 +545,7 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
         </div>
       </section>
       <section class="panel box" aria-labelledby="pl-d-t">
-        <h2 class="sx c-mar" id="pl-d-t">${na(j.alvo)}Por dimensão</h2>
+        <h2 class="sx c-mar" id="pl-d-t">${ra(j.alvo)}Por dimensão</h2>
         <ul class="pl-ds">
           ${a.dims.map(Oa)}
         </ul>
@@ -547,12 +555,12 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
         </p>
       </section>
       <section class="panel box" aria-labelledby="pl-l-t">
-        <h2 class="sx c-azul" id="pl-l-t">${na(j.lupa)}Ações do plano</h2>
+        <h2 class="sx c-azul" id="pl-l-t">${ra(j.lupa)}Ações do plano</h2>
         <div class="ag-f pl-f">
           <div class="fld">
             <label for="pl-sit">Situação</label>
             <select id="pl-sit" data-agf="gpl">
-              ${[["","Todas"],["feito","Contempladas"],["and","Em andamento ou planejadas"],["rel","S\xF3 com registro relacionado"],["sem","Ainda sem registro"]].map(([d,y])=>S`<option value="${d}" ${na(d===s?"selected":"")}>${y}</option>`)}
+              ${[["","Todas"],["feito","Contempladas"],["and","Em andamento ou planejadas"],["rel","S\xF3 com registro relacionado"],["sem","Ainda sem registro"]].map(([d,y])=>S`<option value="${d}" ${ra(d===s?"selected":"")}>${y}</option>`)}
             </select>
           </div>
           <div class="fld">
@@ -565,15 +573,15 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
           Do projeto de manejo e da fazenda entra o que o tipo da atividade e o destino da produção dizem; o detalhe, registro a registro,
           aparece para quem também é do projeto.
         </p>`}
-      </section>`}var ya=window.SQC=window.SQC||{},{html:X,cru:Ga}=ya.html,ma=ya.regras,O=ya.estado,J={},ua={},Ea=o=>(O.db.fotos_gestao||[]).filter(a=>a.acao===o).sort((a,e)=>(a.criado_em||"")<(e.criado_em||"")?-1:1);function Ha(o){return!o||!ma.doCampus(O.eu)?!1:ma.direcao(O.eu)||o.criado_por===O.eu.id&&o.aprovacao!=="Aprovado"}var _o=o=>Ea(o).length;function Pa(o,a){const e=Fa("acoes_gestao",o);if(!e)return;O.ed=null;const t=Ea(o),n=Ha(e);z("#frm").className="fm",z("#frm").innerHTML=X`<div class="fm-cab"><div><span class="fm-eye">Fotos da ação</span><h2>${e.titulo}</h2></div><button type="button" class="fm-x" data-fechar aria-label="Fechar">×</button></div>
+      </section>`}var ya=window.SQC=window.SQC||{},{html:X,cru:Na}=ya.html,ma=ya.regras,O=ya.estado,J={},ua={},Ea=o=>(O.db.fotos_gestao||[]).filter(a=>a.acao===o).sort((a,e)=>(a.criado_em||"")<(e.criado_em||"")?-1:1);function Ha(o){return!o||!ma.doCampus(O.eu)?!1:ma.direcao(O.eu)||o.criado_por===O.eu.id&&o.aprovacao!=="Aprovado"}var Lo=o=>Ea(o).length;function Pa(o,a){const e=za("acoes_gestao",o);if(!e)return;O.ed=null;const t=Ea(o),n=Ha(e);F("#frm").className="fm",F("#frm").innerHTML=X`<div class="fm-cab"><div><span class="fm-eye">Fotos da ação</span><h2>${e.titulo}</h2></div><button type="button" class="fm-x" data-fechar aria-label="Fechar">×</button></div>
    <div class="fm-corpo"><p class="fm-sub">${ma.eixosDe(e).join(", ")} · ${e.situacao}</p>
     <div class="fm-oque"><span>Evidência</span><p>Fotos de antes, durante e depois servem de evidência no relatório da gestão. Só a gestão do campus vê. A foto sobe reduzida e sem a localização gravada pelo celular. Até 10 por ação.${n?"":" Depois que a Dire\xE7\xE3o-Geral aprova a a\xE7\xE3o, s\xF3 ela muda as fotos."}</p></div>
     ${t.length?X`<ul class="ft-g">${t.map(s=>X`<li><div class="ft-i" data-gfimg="${s.id}" role="img" aria-label="${s.legenda||"Foto da a\xE7\xE3o"}"><span class="small">carregando…</span></div>
-      <div class="ft-d">${s.legenda?X`<small>${s.legenda}</small>`:Ga("<small>sem legenda</small>")}
-      ${n?X`<button type="button" class="ab d" title="Excluir foto" data-gfotodel="${s.id}">${Ga(eo)}<span class="so">Excluir foto</span></button>`:""}</div></li>`)}</ul>`:Ga('<p class="small">Nenhuma foto ainda.</p>')}
+      <div class="ft-d">${s.legenda?X`<small>${s.legenda}</small>`:Na("<small>sem legenda</small>")}
+      ${n?X`<button type="button" class="ab d" title="Excluir foto" data-gfotodel="${s.id}">${Na(eo)}<span class="so">Excluir foto</span></button>`:""}</div></li>`)}</ul>`:Na('<p class="small">Nenhuma foto ainda.</p>')}
     ${n&&t.length<10?X`<h3 class="fm-sec">Anexar foto</h3><div class="fields"><div class="fld w"><label for="gf_leg">Legenda (opcional)</label><input id="gf_leg" maxlength="300" placeholder="Ex.: antes da reforma; rampa pronta"></div></div>
       <div class="acts"><label class="b p imp-b">Tirar foto<input type="file" id="gf_cam" data-gfacao="${o}" accept="image/*" capture="environment" class="imp-f"></label><label class="b imp-b">Escolher foto<input type="file" id="gf_arq" data-gfacao="${o}" accept="image/jpeg,image/png,image/webp,image/heic" class="imp-f"></label></div>`:""}</div>
-   <div class="fm-pe"><div class="err" id="ferr" role="alert"></div><div class="ok-msg" id="fok" role="status">${a||""}</div><div class="frow"><button type="button" class="b" data-fechar>Fechar</button></div></div>`,z("#dlg").open?z("#frm .fm-x").focus():z("#dlg").showModal(),t.forEach(async s=>{const p=document.querySelector(`[data-gfimg="${CSS.escape(s.id)}"]`);if(p)try{J[s.id]||(J[s.id]=URL.createObjectURL(await O.api.arquivoFotoGestao(s))),p.innerHTML=X`<img src="${J[s.id]}" alt="${s.legenda||"Foto da a\xE7\xE3o"}" loading="lazy">`}catch(g){p.innerHTML=X`<span class="small">${g.semRede?"Sem internet: a foto aparece quando o sinal voltar.":g.message}</span>`}})}async function Lo(o,a){if(!Fa("acoes_gestao",o)||!a)return;const t=s=>{z("#ferr").textContent=s,z("#fok").textContent=""};if(!so()&&navigator.onLine===!1)return t("A foto precisa de internet para subir. Guarde a foto no celular e anexe quando o sinal voltar.");let n;try{z("#fok").textContent="Preparando a foto\u2026",n=await ya.fotodia.reduzir(a)}catch(s){return t(s.message)}z("#fok").textContent="Enviando\u2026";try{const s=await O.api.enviarFotoGestao(o,n,((z("#gf_leg")||{}).value||"").trim());if(!O.eu||!O.db)return;(O.db.fotos_gestao||[]).some(p=>p.id===s.id)||(O.db.fotos_gestao=(O.db.fotos_gestao||[]).concat([s])),J[s.id]=URL.createObjectURL(n),ua[s.id]=n,ra(),Pa(o,"Foto anexada.")}catch(s){t(s.semRede?"Sem internet agora: a foto n\xE3o subiu. Tente de novo quando o sinal voltar.":s.message)}}async function No(o){const a=(O.db.fotos_gestao||[]).find(e=>e.id===o);if(a)try{await O.api.excluirFotoGestao(a),O.db.fotos_gestao=(O.db.fotos_gestao||[]).filter(e=>e.id!==o),delete J[o],ra(),Pa(a.acao,"Foto exclu\xEDda.")}catch(e){const t=z("#ferr");t?t.textContent=ma.mensagemErro?ma.mensagemErro(e):e.message:F(e.message)}}async function Xa(o){try{const a=ua[o.id]||(ua[o.id]=await O.api.arquivoFotoGestao(o));return await new Promise((e,t)=>{const n=new FileReader;n.onload=()=>e(n.result),n.onerror=t,n.readAsDataURL(a)})}catch{return""}}function Go(){Object.keys(J).forEach(o=>{URL.revokeObjectURL(J[o]),delete J[o]}),Object.keys(ua).forEach(o=>delete ua[o])}var Ma=window.SQC=window.SQC||{},{html:A}=Ma.html,ga=Ma.dados,P=Ma.regras,T=Ma.estado,k=o=>Math.round(+o||0).toLocaleString("pt-BR"),Ja=(o,a,e)=>`${k(o)} ${Math.round(o)===1?a:e}`,Ka={acoes:"a\xE7\xE3o conclu\xEDda",entregas:"entrega",parcerias:"parceria firmada",eventos:"evento ou feira",capacitados:"pessoa capacitada",servidores:"servidor novo",mudas:"muda doada",terceirizados:"a\xE7\xE3o com os terceirizados",publico:"participa\xE7\xE3o em evento ou forma\xE7\xE3o",refeitorio:"litro de leite no refeit\xF3rio"},Ya=o=>Number(o.v)===1&&Ka[o.k]?Ka[o.k]:String(o.rot).toLowerCase();function Za(o){const a=ga.GESTAO.CICLO.ini,e=[["ciclo","Desde o in\xEDcio do ciclo",a,o]];for(let n=+a.slice(0,4)+1;n<=+o.slice(0,4);n++)e.push([String(n),String(n),`${n}-01-01`<a?a:`${n}-01-01`,`${n}-12-31`>o?o:`${n}-12-31`]);const t=new Date(o+"T12:00");return t.setDate(1),t.setMonth(t.getMonth()-11),e.push(["12m","\xDAltimos 12 meses",E(t)<a?a:E(t),o]),e}function ao(o){const a=Za(E(R())).find(e=>e[0]===o);a&&(T.grel={k:a[0],de:a[2],ate:a[3]})}function Po(o,a){const e=T.db,t=s=>String(s||"")>=o&&String(s||"")<=a,n=s=>String(s||"").slice(0,7)>=o.slice(0,7)&&String(s||"").slice(0,7)<=a.slice(0,7);return Object.assign({},e,{acoes_gestao:(e.acoes_gestao||[]).filter(s=>s.situacao==="Feito"&&String(s.fim||"")<=a?t(s.fim):(s.inicio?String(s.inicio)<=a:a>=E(R()))||s.situacao==="Planejado"&&a>=E(R())).map(s=>s.situacao==="Feito"&&String(s.fim||"")>a?Object.assign({},s,{situacao:"Em andamento"}):s),numeros_gestao:(e.numeros_gestao||[]).filter(s=>n(s.mes)),eventos:Array.isArray(e.eventos)?e.eventos.filter(s=>t(s.data)):e.eventos,producao:Array.isArray(e.producao)?e.producao.filter(s=>t(s.data)):e.producao})}function zo(){const o=E(R());T.grel||ao("ciclo");const{de:a,ate:e,k:t}=T.grel,n=T.gNumCampus;n===void 0&&sa();const s=Po(a,e),p=(s.acoes_gestao||[]).filter(i=>i.aprovacao==="Aprovado"),g=p.filter(i=>i.situacao==="Feito").sort((i,$)=>String(i.fim).localeCompare(String($.fim))),m=p.filter(i=>i.situacao!=="Feito").sort((i,$)=>String(i.fim||"9").localeCompare(String($.fim||"9"))),r=t==="ciclo",b=r?n||{}:{},l=P.conquistasGestao(s,b,e),u=P.planoAndamento(s,r&&n||null,e),f={};(s.numeros_gestao||[]).filter(i=>i.aprovacao==="Aprovado").forEach(i=>{const $=P.tipoIndicador(i.indicador);if($!=="custo"&&$!=="receita"&&$!=="execucao"&&$!=="anulacao")return;const D=f[i.mes]=f[i.mes]||{mes:i.mes,custo:0,receita:0,execucao:0};$==="anulacao"?D.execucao-=+i.valor||0:D[$]+=+i.valor||0});const _=Object.values(f).sort((i,$)=>i.mes<$.mes?-1:1),C=i=>_.reduce(($,D)=>$+D[i],0),K=[];for(let i=+a.slice(0,4);i<=+e.slice(0,4);i++){const $=(T.db.numeros_gestao||[]).filter(w=>w.aprovacao==="Aprovado"&&String(w.mes||"").slice(0,4)===String(i)),D=$.filter(w=>P.tipoIndicador(w.indicador)==="orcamento").sort((w,Q)=>w.mes<Q.mes?1:-1)[0];if(!D)continue;const ia=$.filter(w=>P.tipoIndicador(w.indicador)==="execucao").reduce((w,Q)=>w+(+Q.valor||0),0)-$.filter(w=>P.tipoIndicador(w.indicador)==="anulacao").reduce((w,Q)=>w+(+Q.valor||0),0),ba=w=>$.filter(Q=>P.tipoIndicador(Q.indicador)===w).reduce((Q,oo)=>Q+(+oo.valor||0),0);K.push([i,(+D.valor||0)+ba("credito")-ba("corte"),ia])}const va=g.map(i=>[i,Ea(i.id)[0]]).filter(i=>i[1]).slice(-12),$a=i=>P.planoDe("acoes_gestao",i).join(", ")||"\u2014",Oa=Za(o),Da=A`<div class="rel-topo noprint">
+   <div class="fm-pe"><div class="err" id="ferr" role="alert"></div><div class="ok-msg" id="fok" role="status">${a||""}</div><div class="frow"><button type="button" class="b" data-fechar>Fechar</button></div></div>`,F("#dlg").open?F("#frm .fm-x").focus():F("#dlg").showModal(),t.forEach(async s=>{const p=document.querySelector(`[data-gfimg="${CSS.escape(s.id)}"]`);if(p)try{J[s.id]||(J[s.id]=URL.createObjectURL(await O.api.arquivoFotoGestao(s))),p.innerHTML=X`<img src="${J[s.id]}" alt="${s.legenda||"Foto da a\xE7\xE3o"}" loading="lazy">`}catch(g){p.innerHTML=X`<span class="small">${g.semRede?"Sem internet: a foto aparece quando o sinal voltar.":g.message}</span>`}})}async function Go(o,a){if(!za("acoes_gestao",o)||!a)return;const t=s=>{F("#ferr").textContent=s,F("#fok").textContent=""};if(!so()&&navigator.onLine===!1)return t("A foto precisa de internet para subir. Guarde a foto no celular e anexe quando o sinal voltar.");let n;try{F("#fok").textContent="Preparando a foto\u2026",n=await ya.fotodia.reduzir(a)}catch(s){return t(s.message)}F("#fok").textContent="Enviando\u2026";try{const s=await O.api.enviarFotoGestao(o,n,((F("#gf_leg")||{}).value||"").trim());if(!O.eu||!O.db)return;(O.db.fotos_gestao||[]).some(p=>p.id===s.id)||(O.db.fotos_gestao=(O.db.fotos_gestao||[]).concat([s])),J[s.id]=URL.createObjectURL(n),ua[s.id]=n,da(),Pa(o,"Foto anexada.")}catch(s){t(s.semRede?"Sem internet agora: a foto n\xE3o subiu. Tente de novo quando o sinal voltar.":s.message)}}async function No(o){const a=(O.db.fotos_gestao||[]).find(e=>e.id===o);if(a)try{await O.api.excluirFotoGestao(a),O.db.fotos_gestao=(O.db.fotos_gestao||[]).filter(e=>e.id!==o),delete J[o],da(),Pa(a.acao,"Foto exclu\xEDda.")}catch(e){const t=F("#ferr");t?t.textContent=ma.mensagemErro?ma.mensagemErro(e):e.message:z(e.message)}}async function Xa(o){try{const a=ua[o.id]||(ua[o.id]=await O.api.arquivoFotoGestao(o));return await new Promise((e,t)=>{const n=new FileReader;n.onload=()=>e(n.result),n.onerror=t,n.readAsDataURL(a)})}catch{return""}}function Po(){Object.keys(J).forEach(o=>{URL.revokeObjectURL(J[o]),delete J[o]}),Object.keys(ua).forEach(o=>delete ua[o])}var Ma=window.SQC=window.SQC||{},{html:A}=Ma.html,ga=Ma.dados,P=Ma.regras,T=Ma.estado,k=o=>Math.round(+o||0).toLocaleString("pt-BR"),Ja=(o,a,e)=>`${k(o)} ${Math.round(o)===1?a:e}`,Ka={acoes:"a\xE7\xE3o conclu\xEDda",entregas:"entrega",parcerias:"parceria firmada",eventos:"evento ou feira",capacitados:"pessoa capacitada",servidores:"servidor novo",mudas:"muda doada",terceirizados:"a\xE7\xE3o com os terceirizados",publico:"participa\xE7\xE3o em evento ou forma\xE7\xE3o",refeitorio:"litro de leite no refeit\xF3rio"},Ya=o=>Number(o.v)===1&&Ka[o.k]?Ka[o.k]:String(o.rot).toLowerCase();function Za(o){const a=ga.GESTAO.CICLO.ini,e=[["ciclo","Desde o in\xEDcio do ciclo",a,o]];for(let n=+a.slice(0,4)+1;n<=+o.slice(0,4);n++)e.push([String(n),String(n),`${n}-01-01`<a?a:`${n}-01-01`,`${n}-12-31`>o?o:`${n}-12-31`]);const t=new Date(o+"T12:00");return t.setDate(1),t.setMonth(t.getMonth()-11),e.push(["12m","\xDAltimos 12 meses",E(t)<a?a:E(t),o]),e}function ao(o){const a=Za(E(R())).find(e=>e[0]===o);a&&(T.grel={k:a[0],de:a[2],ate:a[3]})}function Fo(o,a){const e=T.db,t=s=>String(s||"")>=o&&String(s||"")<=a,n=s=>String(s||"").slice(0,7)>=o.slice(0,7)&&String(s||"").slice(0,7)<=a.slice(0,7);return Object.assign({},e,{acoes_gestao:(e.acoes_gestao||[]).filter(s=>s.situacao==="Feito"&&String(s.fim||"")<=a?t(s.fim):(s.inicio?String(s.inicio)<=a:a>=E(R()))||s.situacao==="Planejado"&&a>=E(R())).map(s=>s.situacao==="Feito"&&String(s.fim||"")>a?Object.assign({},s,{situacao:"Em andamento"}):s),numeros_gestao:(e.numeros_gestao||[]).filter(s=>n(s.mes)),eventos:Array.isArray(e.eventos)?e.eventos.filter(s=>t(s.data)):e.eventos,producao:Array.isArray(e.producao)?e.producao.filter(s=>t(s.data)):e.producao})}function zo(){const o=E(R());T.grel||ao("ciclo");const{de:a,ate:e,k:t}=T.grel,n=T.gNumCampus;n===void 0&&na();const s=Fo(a,e),p=(s.acoes_gestao||[]).filter(i=>i.aprovacao==="Aprovado"),g=p.filter(i=>i.situacao==="Feito").sort((i,$)=>String(i.fim).localeCompare(String($.fim))),m=p.filter(i=>i.situacao!=="Feito").sort((i,$)=>String(i.fim||"9").localeCompare(String($.fim||"9"))),r=t==="ciclo",b=r?n||{}:{},l=P.conquistasGestao(s,b,e),u=P.planoAndamento(s,r&&n||null,e),f={};(s.numeros_gestao||[]).filter(i=>i.aprovacao==="Aprovado").forEach(i=>{const $=P.tipoIndicador(i.indicador);if($!=="custo"&&$!=="receita"&&$!=="execucao"&&$!=="anulacao")return;const D=f[i.mes]=f[i.mes]||{mes:i.mes,custo:0,receita:0,execucao:0};$==="anulacao"?D.execucao-=+i.valor||0:D[$]+=+i.valor||0});const _=Object.values(f).sort((i,$)=>i.mes<$.mes?-1:1),C=i=>_.reduce(($,D)=>$+D[i],0),K=[];for(let i=+a.slice(0,4);i<=+e.slice(0,4);i++){const $=(T.db.numeros_gestao||[]).filter(w=>w.aprovacao==="Aprovado"&&String(w.mes||"").slice(0,4)===String(i)),D=$.filter(w=>P.tipoIndicador(w.indicador)==="orcamento").sort((w,Q)=>w.mes<Q.mes?1:-1)[0];if(!D)continue;const la=$.filter(w=>P.tipoIndicador(w.indicador)==="execucao").reduce((w,Q)=>w+(+Q.valor||0),0)-$.filter(w=>P.tipoIndicador(w.indicador)==="anulacao").reduce((w,Q)=>w+(+Q.valor||0),0),ba=w=>$.filter(Q=>P.tipoIndicador(Q.indicador)===w).reduce((Q,oo)=>Q+(+oo.valor||0),0);K.push([i,(+D.valor||0)+ba("credito")-ba("corte"),la])}const va=g.map(i=>[i,Ea(i.id)[0]]).filter(i=>i[1]).slice(-12),$a=i=>P.planoDe("acoes_gestao",i).join(", ")||"\u2014",Oa=Za(o),Da=A`<div class="rel-topo noprint">
     <div class="rel-per" role="group" aria-label="Período do relatório">
       ${Oa.map(([i,$])=>A`<button type="button" class="b s${i===t?" on":""}" data-grp="${i}" aria-pressed="${String(i===t)}">${$}</button>`)}
     </div>
@@ -585,12 +593,12 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
           <table>
             <thead>
               <tr>
-                ${i.map(ia=>A`<th>${ia}</th>`)}
+                ${i.map(la=>A`<th>${la}</th>`)}
               </tr>
             </thead>
             <tbody>
-              ${$.map(ia=>A`<tr>
-                    ${ia.map(ba=>A`<td>${ba}</td>`)}
+              ${$.map(la=>A`<tr>
+                    ${la.map(ba=>A`<td>${ba}</td>`)}
                   </tr>`)}
             </tbody>
           </table>
@@ -649,7 +657,7 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
     </section>
     <section class="panel rel-doc rs gr-s">
       <h3>3. O que ficou pronto</h3>
-      ${B(["Eixo","A\xE7\xE3o","Pronta em","Custo","Plano"],g.map(i=>[P.eixosDe(i).join(", "),i.titulo+(i.setor?` (${i.setor})`:"")+y(i),h(i.fim),i.custo?N(i.custo):"\u2014",$a(i)]),"Nenhuma a\xE7\xE3o conclu\xEDda e aprovada no per\xEDodo.")}
+      ${B(["Eixo","A\xE7\xE3o","Pronta em","Custo","Plano"],g.map(i=>[P.eixosDe(i).join(", "),i.titulo+(i.setor?` (${i.setor})`:"")+y(i),h(i.fim),i.custo?G(i.custo):"\u2014",$a(i)]),"Nenhuma a\xE7\xE3o conclu\xEDda e aprovada no per\xEDodo.")}
     </section>
     <section class="panel rel-doc rs gr-s">
       <h3>4. Em andamento e planejado</h3>
@@ -657,20 +665,20 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
     </section>
     <section class="panel rel-doc rs gr-s">
       <h3>5. Custo, arrecadação e orçamento</h3>
-      ${B(["M\xEAs","Custo de manuten\xE7\xE3o","Arrecada\xE7\xE3o pr\xF3pria","Despesa executada"],_.map(i=>[W(i.mes),N(i.custo),N(i.receita),N(i.execucao)]).concat(_.length?[["Total",N(C("custo")),N(C("receita")),N(C("execucao"))]]:[]),"Nenhum n\xFAmero do m\xEAs aprovado no per\xEDodo.")}
+      ${B(["M\xEAs","Custo de manuten\xE7\xE3o","Arrecada\xE7\xE3o pr\xF3pria","Despesa executada"],_.map(i=>[W(i.mes),G(i.custo),G(i.receita),G(i.execucao)]).concat(_.length?[["Total",G(C("custo")),G(C("receita")),G(C("execucao"))]]:[]),"Nenhum n\xFAmero do m\xEAs aprovado no per\xEDodo.")}
       ${K.length>0&&A`<h4>Execução do orçamento</h4>
-        ${B(["Ano","Or\xE7amento (LOA)","Executado","%"],K.map(([i,$,D])=>[String(i),N($),N(D),$?Math.round(100*D/$)+"%":"\u2014"]),"")}`}
+        ${B(["Ano","Or\xE7amento (LOA)","Executado","%"],K.map(([i,$,D])=>[String(i),G($),G(D),$?Math.round(100*D/$)+"%":"\u2014"]),"")}`}
     </section>
     <section class="panel rel-doc rs gr-s">
       <h3>6. O campus em números</h3>
       ${n&&!r?A`<ul>
-              ${l.destaques.map(i=>A`<li>${i.un==="R$"?N(i.v):k(i.v)} ${Ya(i)}${i.sub?A` (${i.sub})`:""}</li>`)}
+              ${l.destaques.map(i=>A`<li>${i.un==="R$"?G(i.v):k(i.v)} ${Ya(i)}${i.sub?A` (${i.sub})`:""}</li>`)}
             </ul>
             <p>
               Os números da fazenda, do viveiro e do projeto de manejo saem só no relatório desde o início do ciclo: o servidor entrega o
               total desde ${h(ga.GESTAO.CICLO.ini)}, não por período.
             </p>`:n?A`<ul>
-                ${l.destaques.map(i=>A`<li>${i.un==="R$"?N(i.v):k(i.v)} ${Ya(i)}${i.sub?A` (${i.sub})`:""}</li>`)}
+                ${l.destaques.map(i=>A`<li>${i.un==="R$"?G(i.v):k(i.v)} ${Ya(i)}${i.sub?A` (${i.sub})`:""}</li>`)}
               </ul>
               <p>Os números da fazenda, do viveiro e do projeto de manejo valem desde ${h(ga.GESTAO.CICLO.ini)}, como nas abas deles.</p>`:A`<p>Os números da fazenda e do projeto de manejo aparecem depois que o banco os entregar (script 24 ou mais novo).</p>`}
     </section>
@@ -694,10 +702,10 @@ import{$ as z,IC_EIXO as za,IC_LIXO as eo,IC_SX as j,brl as N,by as Fa,demo as s
         </div>
       </div>
     </div>
-  </div>`;return setTimeout(Fo,0),A`<div class="head dx-cab gs-cab noprint">
+  </div>`;return setTimeout(ko,0),A`<div class="head dx-cab gs-cab noprint">
         <div>
           <h2>Relatório da gestão</h2>
           <p>Para o Conselho Escolar, a prestação de contas e a reitoria: monte por período, confira e baixe em PDF ou Word.</p>
         </div>
       </div>
-      ${Da} ${Z}`}async function Fo(){for(const o of document.querySelectorAll("#view .gr-rel [data-grfoto]")){if(o.querySelector("img")||o.dataset.erro)continue;const a=(T.db.fotos_gestao||[]).find(s=>s.id===o.dataset.grfoto),e=a?await Xa(a):"",t=o.querySelector("span.small");if(!e){o.dataset.erro="1",t&&(t.textContent="A foto n\xE3o carregou.");continue}const n=document.createElement("img");n.src=e,n.alt=(o.querySelector("figcaption")||{}).textContent||"Foto da a\xE7\xE3o",t&&t.replaceWith(n)}}export{za as IC_EIXO,Pa as abrirFotosGestao,I as anel,Lo as anexarFotoGestao,qo as aprovarVarios,sa as carregarNumerosCampus,Mo as copiarConquistas,jo as decidir,ao as escolherPeriodo,Go as esquecerFotosGestao,No as excluirFotoGestao,Xa as fotoParaRelatorio,Ea as fotosDe,Ba as marcados,Ao as marcarTodos,_o as nFotos,Ha as podeFoto,oa as rsCurto,yo as telaGAcessos,fo as telaGAcoes,Co as telaGAprovar,Eo as telaGConquistas,ho as telaGNumeros,go as telaGPainel,Ro as telaGPlano,zo as telaGRelatorio,pa as todos};
+      ${Da} ${Z}`}async function ko(){for(const o of document.querySelectorAll("#view .gr-rel [data-grfoto]")){if(o.querySelector("img")||o.dataset.erro)continue;const a=(T.db.fotos_gestao||[]).find(s=>s.id===o.dataset.grfoto),e=a?await Xa(a):"",t=o.querySelector("span.small");if(!e){o.dataset.erro="1",t&&(t.textContent="A foto n\xE3o carregou.");continue}const n=document.createElement("img");n.src=e,n.alt=(o.querySelector("figcaption")||{}).textContent||"Foto da a\xE7\xE3o",t&&t.replaceWith(n)}}export{Fa as IC_EIXO,Pa as abrirFotosGestao,I as anel,Go as anexarFotoGestao,So as aprovarVarios,na as carregarNumerosCampus,Oo as copiarConquistas,xo as decidir,ao as escolherPeriodo,Po as esquecerFotosGestao,No as excluirFotoGestao,Xa as fotoParaRelatorio,Ea as fotosDe,Ba as marcados,jo as marcarTodos,Lo as nFotos,Ha as podeFoto,ea as rsCurto,Eo as telaGAcessos,ho as telaGAcoes,qo as telaGAprovar,Mo as telaGConquistas,Co as telaGNumeros,go as telaGPainel,_o as telaGPlano,zo as telaGRelatorio,pa as todos};
